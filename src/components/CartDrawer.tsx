@@ -150,14 +150,14 @@ export const CartDrawer: React.FC = () => {
   return (
     <>
       {cartOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 no-print">
-          <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-slate-200">
-            <div className="px-5 py-4 bg-[#0D1F3C] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/50 no-print">
+          <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-[#E5E7EB]">
+            <div className="px-5 py-4 bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] flex items-center justify-between">
               <div>
                 <h2 className="font-bold text-base">
                   {step === 'cart' ? t('cart.title') : t('cart.settlementTitle')}
                 </h2>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-[#6B7280]">
                   {step === 'cart'
                     ? t('cart.liveSpotLock', { currency })
                     : t('cart.settlementSub')}
@@ -166,7 +166,7 @@ export const CartDrawer: React.FC = () => {
               <button
                 onClick={() => setCartOpen(false)}
                 aria-label="Close Cart"
-                className="p-1.5 hover:bg-white/10 rounded"
+                className="p-1.5 text-[#6B7280] hover:text-[#1F2937] hover:bg-[#E5E7EB] rounded"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -177,7 +177,7 @@ export const CartDrawer: React.FC = () => {
                 <div className="flex-1 overflow-y-auto p-5 space-y-4">
                   {cart.length === 0 ? (
                     <div className="text-center py-16">
-                      <p className="text-sm font-semibold text-[#0D1F3C]">{t('cart.emptyTitle')}</p>
+                      <p className="text-sm font-semibold text-[#1F2937]">{t('cart.emptyTitle')}</p>
                       <p className="text-xs text-slate-500 mt-1">{t('cart.emptyDesc')}</p>
                     </div>
                   ) : (
@@ -190,7 +190,7 @@ export const CartDrawer: React.FC = () => {
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-2">
-                              <h3 className="text-xs font-semibold text-[#0D1F3C] leading-snug line-clamp-2">
+                              <h3 className="text-xs font-semibold text-[#1F2937] leading-snug line-clamp-2">
                                 {item.product.name}
                               </h3>
                               <button
@@ -223,7 +223,7 @@ export const CartDrawer: React.FC = () => {
                                   <Plus className="w-3 h-3" />
                                 </button>
                               </div>
-                              <span className="text-sm font-mono font-bold text-[#0D1F3C] tabular-nums">
+                              <span className="text-sm font-mono font-bold text-[#1F2937] tabular-nums">
                                 {formatMoney(unitUSD * item.quantity)}
                               </span>
                             </div>
@@ -240,7 +240,7 @@ export const CartDrawer: React.FC = () => {
                       <span>{t('cart.singaporeGst')}</span>
                       <span className="font-semibold text-emerald-700">{t('cart.gstExempt')}</span>
                     </div>
-                    <div className="flex items-center justify-between text-base font-bold text-[#0D1F3C]">
+                    <div className="flex items-center justify-between text-base font-bold text-[#1F2937]">
                       <span>{t('cart.orderTotal', { currency })}</span>
                       <span className="font-mono tabular-nums">{formatMoney(subtotalUSD)}</span>
                     </div>
@@ -254,7 +254,7 @@ export const CartDrawer: React.FC = () => {
                         setFormError('');
                         setStep('settlement');
                       }}
-                      className="w-full py-3 bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] font-bold text-sm rounded transition-colors"
+                      className="w-full py-3 bg-[#D1871B] hover:bg-[#B87312] text-white font-bold text-sm rounded transition-colors"
                     >
                       {t('cart.proceedBtn')}
                     </button>
@@ -274,7 +274,7 @@ export const CartDrawer: React.FC = () => {
                       setStep('cart');
                       setFormError('');
                     }}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0D1F3C]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#1F2937]"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>{t('cart.backToItems', { count: cart.length })}</span>
@@ -282,7 +282,7 @@ export const CartDrawer: React.FC = () => {
 
                   <div className="bg-[#F8FAFC] border border-slate-200 rounded p-3 flex items-center justify-between text-xs">
                     <span className="text-slate-600 font-medium">{t('cart.totalSettlement')}</span>
-                    <span className="font-mono text-base font-bold text-[#0D1F3C] tabular-nums">
+                    <span className="font-mono text-base font-bold text-[#1F2937] tabular-nums">
                       {formatMoney(subtotalUSD)}
                     </span>
                   </div>
@@ -294,7 +294,7 @@ export const CartDrawer: React.FC = () => {
                     <select
                       value={paymentMethod}
                       onChange={(e) => handlePaymentMethodChange(e.target.value as BuyPaymentMethod)}
-                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C] focus:outline-none focus:border-[#0D1F3C]"
+                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
                     >
                       {BUY_PAYMENT_METHODS.map((m) => (
                         <option key={m} value={m}>
@@ -305,10 +305,10 @@ export const CartDrawer: React.FC = () => {
                   </div>
 
                   {paymentMethod === 'Available Cash Balance' ? (
-                    <div className="border border-slate-200 rounded p-3.5 bg-[#FAFBFD] space-y-2 text-xs">
+                    <div className="border border-[#E5E7EB] rounded p-3.5 bg-[#F7F7F7] space-y-2 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500">Available Vault Cash</span>
-                        <span className="font-mono font-bold text-[#0D1F3C] tabular-nums">
+                        <span className="font-mono font-bold text-[#1F2937] tabular-nums">
                           {formatMoney(cashUSD)}
                         </span>
                       </div>
@@ -321,25 +321,25 @@ export const CartDrawer: React.FC = () => {
                   ) : (
                     <>
                       {treasuryInfo && (
-                        <div className="bg-[#0A162B] text-white rounded p-3.5 space-y-2 text-[11px]">
-                          <div className="flex items-center gap-1.5 text-[#F2D06B] font-bold">
+                        <div className="bg-[#FDF6EC] border border-[#E5A93B]/60 text-[#1F2937] rounded p-3.5 space-y-2 text-[11px]">
+                          <div className="flex items-center gap-1.5 text-[#B87312] font-bold">
                             <Building2 className="w-3.5 h-3.5" />
                             <span>{treasuryInfo.headline}</span>
                           </div>
-                          <div className="space-y-1 border-t border-white/10 pt-2">
+                          <div className="space-y-1 border-t border-[#E5A93B]/30 pt-2">
                             {treasuryInfo.rows.map((r) => (
                               <div key={r.label} className="flex justify-between gap-2">
-                                <span className="text-slate-300 shrink-0">{r.label}:</span>
-                                <span className="font-mono text-right break-all">{r.value}</span>
+                                <span className="text-[#555555] shrink-0">{r.label}:</span>
+                                <span className="font-mono font-semibold text-right break-all text-[#1F2937]">{r.value}</span>
                               </div>
                             ))}
                           </div>
-                          <p className="text-slate-300 text-[10px] pt-1">{treasuryInfo.note}</p>
+                          <p className="text-[#6B7280] text-[10px] pt-1">{treasuryInfo.note}</p>
                         </div>
                       )}
 
                       <div className="space-y-3 pt-1">
-                        <p className="text-xs font-bold text-[#0D1F3C]">
+                        <p className="text-xs font-bold text-[#1F2937]">
                           {t('cart.originatingDetails')}
                         </p>
                         {activeFields.map((field) => (
@@ -377,7 +377,7 @@ export const CartDrawer: React.FC = () => {
                                   }))
                                 }
                                 placeholder={field.placeholder}
-                                className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                                className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                               />
                             )}
                           </div>
@@ -398,7 +398,7 @@ export const CartDrawer: React.FC = () => {
                   <button
                     type="submit"
                     disabled={sendingOtp || !isSettlementValid}
-                    className="w-full py-3 min-h-[44px] bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-50 text-[#0A162B] font-bold text-xs sm:text-sm rounded transition-colors"
+                    className="w-full py-3 min-h-[44px] bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded transition-colors"
                   >
                     {sendingOtp ? t('common.sending') : t('cart.continueSecurity')}
                   </button>

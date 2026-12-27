@@ -91,46 +91,46 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact-section"
-      className="scroll-mt-40 bg-[#F4F6F9] border-t border-slate-200 py-10 sm:py-14 no-print"
+      className="scroll-mt-40 bg-[#F7F7F7] border-t border-[#E5E7EB] py-10 sm:py-14 no-print"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B38818] mb-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#D1871B] mb-2">
             {t('contact.kicker')}
           </p>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0D1F3C] [text-wrap:balance]">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F2937] [text-wrap:balance]">
             {t('contact.title')}
           </h2>
-          <p className="text-sm text-slate-600 mt-2 leading-relaxed">{t('contact.subtitle')}</p>
+          <p className="text-sm text-[#555555] mt-2 leading-relaxed">{t('contact.subtitle')}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Panel: Luxury Navy Contact Directory */}
-          <div className="lg:col-span-5 bg-[#0A162B] text-white rounded-md border border-[#1D3A68] p-5 sm:p-8 flex flex-col justify-between">
+          {/* Left Panel: Clean Light Amber-Accented Contact Directory */}
+          <div className="lg:col-span-5 bg-white rounded border border-[#E5E7EB] p-5 sm:p-8 flex flex-col justify-between">
             <div className="space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#F2D06B] mb-2">
-                  <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#D1871B] mb-2">
+                  <ShieldCheck className="w-4 h-4 text-[#D1871B]" />
                   <span>{t('contact.depository')}</span>
                 </div>
-                <h3 className="font-serif text-xl font-bold text-white">{t('contact.deskTitle')}</h3>
-                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                <h3 className="font-serif text-xl font-bold text-[#1F2937]">{t('contact.deskTitle')}</h3>
+                <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">
                   {t('contact.deskDesc')}
                 </p>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-[#1D3A68] text-sm">
+              <div className="space-y-4 pt-4 border-t border-[#E5E7EB] text-sm">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded bg-[#13294B] border border-[#C59B27]/40 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4 text-[#D4AF37]" />
+                  <div className="w-9 h-9 rounded bg-[#FDF6EC] border border-[#E5A93B]/40 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 text-[#D1871B]" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-[#6B7280] font-bold">
                       {t('contact.supportEmail')}
                     </p>
                     <a
                       href="mailto:info@bullionstar.in.net"
-                      className="text-sm font-semibold text-[#F2D06B] hover:text-white transition-colors break-all"
+                      className="text-sm font-bold text-[#D1871B] hover:text-[#B87312] transition-colors break-all"
                     >
                       info@bullionstar.in.net
                     </a>
@@ -138,18 +138,18 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded bg-[#13294B] border border-[#C59B27]/40 flex items-center justify-center shrink-0">
-                    <Globe className="w-4 h-4 text-[#D4AF37]" />
+                  <div className="w-9 h-9 rounded bg-[#FDF6EC] border border-[#E5A93B]/40 flex items-center justify-center shrink-0">
+                    <Globe className="w-4 h-4 text-[#D1871B]" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-[#6B7280] font-bold">
                       {t('contact.officialPortal')}
                     </p>
                     <a
                       href="https://bullionstar.in.net"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-semibold text-white hover:text-[#F2D06B] transition-colors"
+                      className="text-sm font-bold text-[#1F2937] hover:text-[#D1871B] transition-colors"
                     >
                       bullionstar.in.net
                     </a>
@@ -157,54 +157,54 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded bg-[#13294B] border border-[#C59B27]/40 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4 text-[#D4AF37]" />
+                  <div className="w-9 h-9 rounded bg-[#FDF6EC] border border-[#E5A93B]/40 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-[#D1871B]" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-[#6B7280] font-bold">
                       {t('contact.locationTitle')}
                     </p>
-                    <p className="text-sm font-semibold text-white mt-0.5">
+                    <p className="text-sm font-bold text-[#1F2937] mt-0.5">
                       {t('showroom.centerAddr')}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">{t('contact.locationNote')}</p>
+                    <p className="text-xs text-[#6B7280] mt-0.5">{t('contact.locationNote')}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded bg-[#13294B] border border-[#C59B27]/40 flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4 text-[#D4AF37]" />
+                  <div className="w-9 h-9 rounded bg-[#FDF6EC] border border-[#E5A93B]/40 flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4 text-[#D1871B]" />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <p className="text-[11px] uppercase tracking-wider text-[#6B7280] font-bold">
                       {t('contact.hoursTitle')}
                     </p>
-                    <p className="text-xs text-slate-200 mt-0.5">{t('contact.hoursWeek')}</p>
-                    <p className="text-xs text-slate-200">{t('contact.hoursSat')}</p>
-                    <p className="text-xs text-slate-400">{t('contact.hoursSun')}</p>
+                    <p className="text-xs text-[#555555] mt-0.5">{t('contact.hoursWeek')}</p>
+                    <p className="text-xs text-[#555555]">{t('contact.hoursSat')}</p>
+                    <p className="text-xs text-[#6B7280]">{t('contact.hoursSun')}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-[#1D3A68] text-xs text-slate-400 flex items-center justify-between gap-2">
+            <div className="mt-8 pt-5 border-t border-[#E5E7EB] text-xs text-[#555555] flex items-center justify-between gap-2">
               <span>{t('contact.allocatedTag')}</span>
-              <span className="font-mono text-[#F2D06B]">0% IPM GST</span>
+              <span className="font-mono font-bold text-[#D1871B]">0% IPM GST</span>
             </div>
           </div>
 
           {/* Right Panel: Interactive Send an Inquiry Form */}
-          <div className="lg:col-span-7 bg-white rounded-md border border-slate-200 p-5 sm:p-8 shadow-xs">
-            <div className="border-b border-slate-100 pb-4 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div className="lg:col-span-7 bg-white rounded border border-[#E5E7EB] p-5 sm:p-8">
+            <div className="border-b border-[#E5E7EB] pb-4 mb-5 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-serif text-xl font-bold text-[#0D1F3C]">
+                <h3 className="font-serif text-xl font-bold text-[#1F2937]">
                   {t('contact.formTitle')}
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[#6B7280] mt-0.5">
                   {t('contact.formRoute')}{' '}
                   <a
                     href="mailto:info@bullionstar.in.net"
-                    className="font-semibold text-[#0D1F3C] hover:text-[#B38818] underline underline-offset-2"
+                    className="font-bold text-[#D1871B] hover:text-[#B87312] underline underline-offset-2"
                   >
                     info@bullionstar.in.net
                   </a>
@@ -235,22 +235,22 @@ export const ContactSection: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="contact-name" className="block text-xs font-bold text-[#1F2937] mb-1">
                     {t('contact.fieldName')} <span className="text-rose-600">*</span>
                   </label>
-                    <input
+                  <input
                     id="contact-name"
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Sophia Lim Hui Ling"
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-[#D1D5DB] rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="contact-email" className="block text-xs font-bold text-[#1F2937] mb-1">
                     {t('contact.fieldEmail')} <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -260,16 +260,16 @@ export const ContactSection: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-[#D1D5DB] rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="contact-phone" className="block text-xs font-bold text-[#1F2937] mb-1">
                     {t('contact.fieldPhone')}{' '}
-                    <span className="text-slate-400 font-normal">{t('contact.optional')}</span>
+                    <span className="text-[#6B7280] font-normal">{t('contact.optional')}</span>
                   </label>
                   <input
                     id="contact-phone"
@@ -277,19 +277,19 @@ export const ContactSection: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+65 9123 4567"
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-[#D1D5DB] rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-topic" className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="contact-topic" className="block text-xs font-bold text-[#1F2937] mb-1">
                     {t('contact.fieldTopic')}
                   </label>
                   <select
                     id="contact-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-[#D1D5DB] rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
                   >
                     {INQUIRY_TOPICS.map((item) => (
                       <option key={item.value} value={item.value}>
@@ -301,7 +301,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="contact-message" className="block text-xs font-bold text-[#1F2937] mb-1">
                   {t('contact.fieldMessage')} <span className="text-rose-600">*</span>
                 </label>
                 <textarea
@@ -311,16 +311,16 @@ export const ContactSection: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t('contact.messagePlaceholder')}
-                  className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-[#0D1F3C] resize-y"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-[#D1D5DB] rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B] resize-y"
                 />
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <p className="text-[11px] text-slate-500">{t('contact.confidentialNote')}</p>
+                <p className="text-[11px] text-[#6B7280]">{t('contact.confidentialNote')}</p>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 min-h-[44px] bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-60 text-[#0A162B] font-bold text-sm rounded transition-colors whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 min-h-[44px] bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-60 text-white font-bold text-sm rounded transition-colors whitespace-nowrap shrink-0"
                 >
                   {submitting ? (
                     <>

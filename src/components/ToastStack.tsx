@@ -16,25 +16,35 @@ export const ToastStack: React.FC = () => {
             key={t.id}
             className={`pointer-events-auto rounded shadow-lg p-3.5 flex items-start gap-3 border ${
               isSuccess
-                ? 'bg-emerald-700 text-white border-emerald-400'
-                : 'bg-[#0D1F3C] text-white border-[#C59B27]/60'
+                ? 'bg-emerald-700 text-white border-emerald-500'
+                : 'bg-white text-[#1F2937] border-[#D1871B]'
             }`}
           >
             {isSuccess ? (
               <CheckCircle2 className="w-4 h-4 text-emerald-200 shrink-0 mt-0.5" />
             ) : (
-              <Bell className="w-4 h-4 text-[#F2D06B] shrink-0 mt-0.5" />
+              <Bell className="w-4 h-4 text-[#D1871B] shrink-0 mt-0.5" />
             )}
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-white">{t.title}</p>
-              <p className={`text-[11px] mt-0.5 leading-snug ${isSuccess ? 'text-emerald-50' : 'text-slate-200'}`}>
+              <p className={`text-xs font-bold ${isSuccess ? 'text-white' : 'text-[#1F2937]'}`}>
+                {t.title}
+              </p>
+              <p
+                className={`text-[11px] mt-0.5 leading-snug ${
+                  isSuccess ? 'text-emerald-50' : 'text-[#555555]'
+                }`}
+              >
                 {t.body}
               </p>
             </div>
             <button
               onClick={() => dismissToast(t.id)}
               aria-label="Dismiss notification"
-              className="text-white/70 hover:text-white shrink-0"
+              className={`shrink-0 ${
+                isSuccess
+                  ? 'text-white/80 hover:text-white'
+                  : 'text-[#6B7280] hover:text-[#1F2937]'
+              }`}
             >
               <X className="w-4 h-4" />
             </button>

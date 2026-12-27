@@ -403,36 +403,36 @@ export const ClientPortal: React.FC = () => {
   if (!isLoggedIn) {
     return (
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <div className="max-w-xl mx-auto bg-white border border-slate-200 rounded-md overflow-hidden shadow-sm">
-          <div className="bg-[#0D1F3C] px-5 sm:px-6 py-5 text-white space-y-2.5">
-            <BullionStarLogo variant="dark" size="sm" />
-            <h1 className="font-serif text-xl sm:text-2xl font-bold pt-1">{t('portal.guestTitle')}</h1>
+        <div className="max-w-xl mx-auto bg-white border border-[#E5E7EB] border-t-4 border-t-[#D1871B] rounded-md overflow-hidden shadow-sm">
+          <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-5 sm:px-6 py-5 text-[#1F2937] space-y-2.5">
+            <BullionStarLogo variant="light" size="sm" />
+            <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#1F2937] pt-1">{t('portal.guestTitle')}</h1>
           </div>
           <div className="p-5 sm:p-6 space-y-5">
-            <p className="text-sm text-slate-600 leading-relaxed">{t('portal.guestDesc')}</p>
+            <p className="text-sm text-[#555555] leading-relaxed">{t('portal.guestDesc')}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 onClick={() => openAuthModal('signin')}
-                className="py-3 px-4 min-h-[44px] bg-[#0D1F3C] hover:bg-[#193561] text-white font-semibold text-sm rounded transition-colors flex items-center justify-center gap-2"
+                className="py-3 px-4 min-h-[44px] bg-white hover:bg-[#FDF6EC] border border-[#D1871B] text-[#D1871B] font-bold text-sm rounded transition-colors flex items-center justify-center gap-2"
               >
-                <Lock className="w-4 h-4 text-[#F2D06B]" />
+                <Lock className="w-4 h-4 text-[#D1871B]" />
                 <span>{t('portal.signInEmail')}</span>
               </button>
               <button
                 onClick={() => openAuthModal('signup')}
-                className="py-3 px-4 min-h-[44px] bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] font-bold text-sm rounded transition-colors flex items-center justify-center gap-2"
+                className="py-3 px-4 min-h-[44px] bg-[#D1871B] hover:bg-[#B87312] text-white font-bold text-sm rounded transition-colors flex items-center justify-center gap-2"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>{t('header.createAccount')}</span>
               </button>
             </div>
 
-            <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="text-xs text-slate-500">{t('portal.demoPreviewPrompt')}</div>
+            <div className="pt-4 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs text-[#6B7280]">{t('portal.demoPreviewPrompt')}</div>
               <button
                 onClick={demoLogin}
-                className="px-3.5 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-[#F4F6F9] hover:bg-slate-200 border border-slate-200 rounded text-xs font-semibold text-[#0D1F3C] transition-colors whitespace-nowrap shrink-0"
+                className="px-3.5 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-[#F7F7F7] hover:bg-[#F2F2F2] border border-[#E5E7EB] rounded text-xs font-semibold text-[#1F2937] transition-colors whitespace-nowrap shrink-0"
               >
                 {t('portal.demoLogin')}
               </button>
@@ -446,24 +446,24 @@ export const ClientPortal: React.FC = () => {
   return (
     <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Client Summary Header */}
-      <div className="bg-[#0D1F3C] text-white rounded-md p-4 sm:p-6 border border-[#1D3A68]">
+      <div className="bg-white text-[#1F2937] rounded-md p-4 sm:p-6 border border-[#E5E7EB] border-t-4 border-t-[#D1871B] shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#F2D06B] mb-1">
-              <span className="font-mono font-semibold">{client.vault_id || 'BS-SG'}</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#D1871B] mb-1">
+              <span className="font-mono font-bold">{client.vault_id || 'BS-SG'}</span>
               <span aria-hidden="true">·</span>
-              <span>{isDemoMode ? t('portal.demoMode') : t('portal.segregatedVault')}</span>
+              <span className="font-semibold">{isDemoMode ? t('portal.demoMode') : t('portal.segregatedVault')}</span>
               <span aria-hidden="true">·</span>
-              <span>{client.country}</span>
+              <span className="text-[#555555]">{client.country}</span>
               {openedDateDisplay && (
                 <>
-                  <span aria-hidden="true">·</span>
-                  <span>Opened {openedDateDisplay}</span>
+                  <span aria-hidden="true" className="text-[#6B7280]">·</span>
+                  <span className="text-[#555555]">Opened {openedDateDisplay}</span>
                 </>
               )}
             </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold break-words">{client.full_name}</h1>
-            <p className="text-xs text-slate-300 mt-1 break-all">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F2937] break-words">{client.full_name}</h1>
+            <p className="text-xs text-[#6B7280] mt-1 break-all">
               {client.email} {client.phone ? `· ${client.phone}` : ''}
             </p>
           </div>
@@ -473,9 +473,9 @@ export const ClientPortal: React.FC = () => {
               onClick={refreshClientSession}
               disabled={refreshingClient}
               title="Re-fetch your latest balances from Supabase"
-              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 sm:py-2 min-h-[42px] bg-[#13294B] hover:bg-[#1E3D6E] disabled:opacity-60 border border-white/15 rounded text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 sm:py-2 min-h-[42px] bg-[#F7F7F7] hover:bg-[#F2F2F2] disabled:opacity-60 border border-[#E5E7EB] text-[#1F2937] rounded text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#F2D06B] shrink-0 ${refreshingClient ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#D1871B] shrink-0 ${refreshingClient ? 'animate-spin' : ''}`} />
               <span>{refreshingClient ? t('common.refreshing') : t('common.refresh')}</span>
             </button>
             <button
@@ -486,9 +486,9 @@ export const ClientPortal: React.FC = () => {
                 setFundingError('');
                 setFundingModal(true);
               }}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 min-h-[42px] bg-[#193561] hover:bg-[#22457C] border border-white/15 rounded text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 min-h-[42px] bg-white hover:bg-[#FDF6EC] border border-[#D1D5DB] hover:border-[#D1871B] text-[#1F2937] rounded text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
             >
-              <Wallet className="w-4 h-4 text-[#F2D06B] shrink-0" />
+              <Wallet className="w-4 h-4 text-[#D1871B] shrink-0" />
               <span className="truncate">{t('portal.btnDepositWithdraw')}</span>
             </button>
             <button
@@ -501,16 +501,16 @@ export const ClientPortal: React.FC = () => {
                 setPhysError('');
                 setPhysicalModal(true);
               }}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 min-h-[42px] bg-[#193561] hover:bg-[#22457C] border border-white/15 rounded text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 min-h-[42px] bg-white hover:bg-[#FDF6EC] border border-[#D1D5DB] hover:border-[#D1871B] text-[#1F2937] rounded text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
             >
-              <Vault className="w-4 h-4 text-[#F2D06B] shrink-0" />
+              <Vault className="w-4 h-4 text-[#D1871B] shrink-0" />
               <span className="truncate">{t('portal.btnDepositPhysical')}</span>
             </button>
             <button
               onClick={openReleaseModal}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 min-h-[42px] bg-[#193561] hover:bg-[#22457C] border border-[#C59B27]/50 rounded text-xs sm:text-sm font-semibold text-[#F2D06B] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 min-h-[42px] bg-white hover:bg-[#FDF6EC] border border-[#D1871B] rounded text-xs sm:text-sm font-semibold text-[#D1871B] transition-colors whitespace-nowrap shrink-0"
             >
-              <Truck className="w-4 h-4 text-[#F2D06B] shrink-0" />
+              <Truck className="w-4 h-4 text-[#D1871B] shrink-0" />
               <span className="truncate">{t('portal.btnReleaseMetals')}</span>
             </button>
             <button
@@ -521,7 +521,7 @@ export const ClientPortal: React.FC = () => {
                 setTradeError('');
                 setTradeModal(true);
               }}
-              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 min-h-[42px] bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] rounded text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 min-h-[42px] bg-[#D1871B] hover:bg-[#B87312] text-white rounded text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
             >
               <ArrowDownUp className="w-4 h-4 shrink-0" />
               <span>{t('portal.btnBuySell')}</span>
@@ -530,42 +530,42 @@ export const ClientPortal: React.FC = () => {
         </div>
 
         {/* 5 Portfolio KPIs */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6 pt-5 border-t border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6 pt-5 border-t border-[#E5E7EB]">
           <div>
-            <p className="text-xs text-slate-300">{t('portal.kpiTotalPortfolio', { currency })}</p>
-            <p className="text-2xl font-mono font-bold text-white tabular-nums mt-1">
+            <p className="text-xs text-[#6B7280]">{t('portal.kpiTotalPortfolio', { currency })}</p>
+            <p className="text-2xl font-mono font-bold text-[#1F2937] tabular-nums mt-1">
               {formatMoney(totalPortfolioUSD)}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-300">{t('portal.kpiCash')}</p>
-            <p className="text-xl font-mono font-semibold text-[#F2D06B] tabular-nums mt-1">
+            <p className="text-xs text-[#6B7280]">{t('portal.kpiCash')}</p>
+            <p className="text-xl font-mono font-bold text-[#D1871B] tabular-nums mt-1">
               {formatMoney(cashUSD)}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-300">{t('portal.kpiGold')}</p>
-            <p className="text-xl font-mono font-semibold text-white tabular-nums mt-1">
+            <p className="text-xs text-[#6B7280]">{t('portal.kpiGold')}</p>
+            <p className="text-xl font-mono font-semibold text-[#1F2937] tabular-nums mt-1">
               {goldKg.toFixed(2)} kg
-              <span className="block text-[11px] text-slate-300 font-normal">
+              <span className="block text-[11px] text-[#6B7280] font-normal">
                 {formatMoney(goldValueUSD)}
               </span>
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-300">{t('portal.kpiSilver')}</p>
-            <p className="text-xl font-mono font-semibold text-white tabular-nums mt-1">
+            <p className="text-xs text-[#6B7280]">{t('portal.kpiSilver')}</p>
+            <p className="text-xl font-mono font-semibold text-[#1F2937] tabular-nums mt-1">
               {silverKg.toFixed(2)} kg
-              <span className="block text-[11px] text-slate-300 font-normal">
+              <span className="block text-[11px] text-[#6B7280] font-normal">
                 {formatMoney(silverValueUSD)}
               </span>
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-300">{t('portal.kpiDiamonds')}</p>
-            <p className="text-xl font-mono font-semibold text-white tabular-nums mt-1">
+            <p className="text-xs text-[#6B7280]">{t('portal.kpiDiamonds')}</p>
+            <p className="text-xl font-mono font-semibold text-[#1F2937] tabular-nums mt-1">
               {diamondCarats.toFixed(2)} ct
-              <span className="block text-[11px] text-slate-300 font-normal">
+              <span className="block text-[11px] text-[#6B7280] font-normal">
                 {formatMoney(diamondValueUSD)}
               </span>
             </p>
@@ -575,10 +575,10 @@ export const ClientPortal: React.FC = () => {
 
       {/* Left Navigation Sidebar (Horizontal Scrollable Pill Bar on Mobile, Sticky Sidebar on Desktop) + Main Content Area */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
-        <aside className="lg:col-span-3 bg-white border border-slate-200 rounded-md overflow-hidden lg:sticky lg:top-40 min-w-0">
-          <div className="bg-[#0A162B] px-4 py-3 sm:py-3.5 text-white border-b border-[#1D3A68] flex lg:flex-col items-center lg:items-start justify-between gap-2.5">
-            <BullionStarLogo variant="dark" size="sm" />
-            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#F2D06B] lg:w-full lg:pt-2 lg:border-t lg:border-white/10">
+        <aside className="lg:col-span-3 bg-white border border-[#E5E7EB] rounded-md overflow-hidden lg:sticky lg:top-40 min-w-0">
+          <div className="bg-[#F7F7F7] px-4 py-3 sm:py-3.5 text-[#1F2937] border-b border-[#E5E7EB] flex lg:flex-col items-center lg:items-start justify-between gap-2.5">
+            <BullionStarLogo variant="light" size="sm" />
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#D1871B] lg:w-full lg:pt-2 lg:border-t lg:border-[#E5E7EB]">
               {t('portal.menuTitle')}
             </p>
           </div>
@@ -606,8 +606,8 @@ export const ClientPortal: React.FC = () => {
                 }}
                 className={`px-3.5 py-2 sm:py-2.5 min-h-[40px] text-start text-xs sm:text-sm font-semibold rounded-full lg:rounded-sm transition-colors whitespace-nowrap lg:whitespace-normal shrink-0 flex items-center justify-between gap-2 border lg:border-0 lg:border-s-4 ${
                   activeTab === tab.id
-                    ? 'bg-[#0D1F3C] text-[#F2D06B] border-[#C59B27]'
-                    : 'bg-[#F4F6F9] lg:bg-transparent text-slate-700 hover:bg-[#F4F6F9] hover:text-[#0D1F3C] border-slate-200 lg:border-transparent'
+                    ? 'bg-[#FDF6EC] text-[#1F2937] border-[#D1871B] font-bold'
+                    : 'bg-[#F7F7F7] lg:bg-transparent text-[#555555] hover:bg-[#F7F7F7] hover:text-[#1F2937] border-[#E5E7EB] lg:border-transparent'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -623,13 +623,13 @@ export const ClientPortal: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-[#0D1F3C]">
+              <h2 className="text-base font-bold text-[#1F2937]">
                 {t('portal.vaultAssetSummary')}
               </h2>
               <button
                 onClick={refreshClientSession}
                 disabled={refreshingClient}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#B38818] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#D1871B] hover:underline"
               >
                 <RefreshCw className={`w-3 h-3 ${refreshingClient ? 'animate-spin' : ''}`} />
                 <span>{t('common.refresh')}</span>
@@ -639,42 +639,42 @@ export const ClientPortal: React.FC = () => {
             <div className="divide-y divide-slate-100 text-sm">
               <div className="py-3 flex items-center justify-between">
                 <div>
-                  <span className="font-semibold text-[#0D1F3C]">Cash Balance (USD)</span>
+                  <span className="font-semibold text-[#1F2937]">Cash Balance (USD)</span>
                   <span className="block text-xs text-slate-500">Available for instant bullion execution</span>
                 </div>
-                <span className="font-mono font-bold text-[#0D1F3C] tabular-nums">
+                <span className="font-mono font-bold text-[#1F2937] tabular-nums">
                   {formatMoney(cashUSD)}
                 </span>
               </div>
 
               <div className="py-3 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <span className="font-semibold text-[#0D1F3C]">Stored Gold ({goldKg.toFixed(2)} kg)</span>
+                  <span className="font-semibold text-[#1F2937]">Stored Gold ({goldKg.toFixed(2)} kg)</span>
                   <span className="block text-xs text-slate-500">LBMA 999.9 Fine Gold Custody</span>
                 </div>
-                <span className="font-mono font-bold text-[#0D1F3C] tabular-nums shrink-0">
+                <span className="font-mono font-bold text-[#1F2937] tabular-nums shrink-0">
                   {formatMoney(goldValueUSD)}
                 </span>
               </div>
 
               <div className="py-3 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <span className="font-semibold text-[#0D1F3C]">Stored Silver ({silverKg.toFixed(2)} kg)</span>
+                  <span className="font-semibold text-[#1F2937]">Stored Silver ({silverKg.toFixed(2)} kg)</span>
                   <span className="block text-xs text-slate-500">LBMA 999.0 Fine Silver Bars</span>
                 </div>
-                <span className="font-mono font-bold text-[#0D1F3C] tabular-nums shrink-0">
+                <span className="font-mono font-bold text-[#1F2937] tabular-nums shrink-0">
                   {formatMoney(silverValueUSD)}
                 </span>
               </div>
 
               <div className="py-3 flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-semibold text-[#0D1F3C]">
+                  <span className="font-semibold text-[#1F2937]">
                     Certified Diamonds ({diamondCarats.toFixed(2)} ct)
                   </span>
                   <span className="block text-xs text-slate-500">Appraised GIA investment diamonds</span>
                 </div>
-                <span className="font-mono font-bold text-[#0D1F3C] tabular-nums">
+                <span className="font-mono font-bold text-[#1F2937] tabular-nums">
                   {formatMoney(diamondValueUSD)}
                 </span>
               </div>
@@ -695,12 +695,12 @@ export const ClientPortal: React.FC = () => {
                       const pct = totalPortfolioUSD > 0 ? (val / totalPortfolioUSD) * 100 : 0;
                       const color =
                         cat === 'Gold'
-                          ? 'bg-[#C59B27]'
+                          ? 'bg-[#D1871B]'
                           : cat === 'Silver'
                           ? 'bg-slate-400'
                           : cat === 'Certified Diamonds'
                           ? 'bg-indigo-600'
-                          : 'bg-[#0D1F3C]';
+                          : 'bg-[#222222]';
                       return <div key={cat} style={{ width: `${pct}%` }} className={color} />;
                     })}
                   </div>
@@ -710,7 +710,7 @@ export const ClientPortal: React.FC = () => {
                       return (
                         <div key={cat} className="flex items-center justify-between">
                           <span className="text-slate-600">{cat}</span>
-                          <span className="font-mono font-semibold text-[#0D1F3C] tabular-nums">
+                          <span className="font-mono font-semibold text-[#1F2937] tabular-nums">
                             {pct.toFixed(1)}%
                           </span>
                         </div>
@@ -726,20 +726,20 @@ export const ClientPortal: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-white border border-slate-200 rounded p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3">
-                <h2 className="text-base font-bold text-[#0D1F3C]">
+                <h2 className="text-base font-bold text-[#1F2937]">
                   {t('portal.allocatedTitle')}
                 </h2>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={openReleaseModal}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0D1F3C] hover:bg-[#193561] text-[#F2D06B] text-xs font-semibold rounded transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FDF6EC] border border-[#D1871B] text-[#D1871B] text-xs font-semibold rounded transition-colors"
                   >
                     <Truck className="w-3.5 h-3.5" />
                     <span>{t('portal.btnReleaseMetals')}</span>
                   </button>
                   <button
                     onClick={() => setActiveTab('holdings')}
-                    className="text-xs font-semibold text-[#0D1F3C] hover:text-[#B38818] underline"
+                    className="text-xs font-semibold text-[#1F2937] hover:text-[#D1871B] underline"
                   >
                     {t('portal.viewBreakdown', { count: holdings.length })}
                   </button>
@@ -747,11 +747,11 @@ export const ClientPortal: React.FC = () => {
               </div>
 
               {holdings.length === 0 ? (
-                <div className="py-10 text-center space-y-3 bg-[#FAFBFD] border border-dashed border-slate-200 rounded">
-                  <p className="text-sm font-semibold text-[#0D1F3C]">
+                <div className="py-10 text-center space-y-3 bg-[#F7F7F7] border border-dashed border-[#D1D5DB] rounded">
+                  <p className="text-sm font-semibold text-[#1F2937]">
                     No allocated bullion or diamond holdings yet
                   </p>
-                  <p className="text-xs text-slate-500 max-w-md mx-auto">
+                  <p className="text-xs text-[#6B7280] max-w-md mx-auto">
                     Your Singapore depository account ({client.vault_id}) is initialized at $0.00. Deposit cash to trade bullion or click Refresh after custodian allocation.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -763,7 +763,7 @@ export const ClientPortal: React.FC = () => {
                         setFundingError('');
                         setFundingModal(true);
                       }}
-                      className="px-3.5 py-2 bg-[#0D1F3C] text-white text-xs font-semibold rounded"
+                      className="px-3.5 py-2 bg-[#D1871B] hover:bg-[#B87312] text-white text-xs font-bold rounded"
                     >
                       Deposit Cash
                     </button>
@@ -774,13 +774,13 @@ export const ClientPortal: React.FC = () => {
                         setPhysError('');
                         setPhysicalModal(true);
                       }}
-                      className="px-3.5 py-2 border border-slate-300 bg-white text-[#0D1F3C] text-xs font-semibold rounded hover:bg-slate-50"
+                      className="px-3.5 py-2 border border-[#D1D5DB] bg-white text-[#1F2937] text-xs font-semibold rounded hover:bg-[#F2F2F2]"
                     >
                       Deposit Physical Bullion
                     </button>
                     <button
                       onClick={() => setView('catalog')}
-                      className="px-3.5 py-2 bg-[#C59B27] text-[#0A162B] text-xs font-bold rounded"
+                      className="px-3.5 py-2 bg-white hover:bg-[#FDF6EC] border border-[#D1871B] text-[#D1871B] text-xs font-bold rounded"
                     >
                       Browse Bullion Store
                     </button>
@@ -795,7 +795,7 @@ export const ClientPortal: React.FC = () => {
                           <ResilientImage src={h.photo_url} alt={h.item_name} />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs sm:text-sm font-bold text-[#0D1F3C] truncate">
+                          <p className="text-xs sm:text-sm font-bold text-[#1F2937] truncate">
                             {h.item_name}
                           </p>
                           <p className="text-[11px] text-slate-500 truncate">
@@ -805,7 +805,7 @@ export const ClientPortal: React.FC = () => {
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <div className="text-sm font-mono font-bold text-[#0D1F3C] tabular-nums">
+                        <div className="text-sm font-mono font-bold text-[#1F2937] tabular-nums">
                           {formatMoney(h.usd_value)}
                         </div>
                         <button
@@ -813,7 +813,7 @@ export const ClientPortal: React.FC = () => {
                             setSelectedPhotoId(h.id);
                             setActiveTab('photos');
                           }}
-                          className="text-[11px] font-semibold text-[#B38818] hover:underline"
+                          className="text-[11px] font-semibold text-[#D1871B] hover:underline"
                         >
                           Inspect Photo
                         </button>
@@ -828,13 +828,13 @@ export const ClientPortal: React.FC = () => {
               <div className="bg-white border border-slate-200 rounded p-5">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
                   <div className="flex items-center gap-2">
-                    <Bell className="w-4 h-4 text-[#B38818]" />
-                    <h2 className="text-base font-bold text-[#0D1F3C]">{t('portal.notificationsTitle')}</h2>
+                    <Bell className="w-4 h-4 text-[#D1871B]" />
+                    <h2 className="text-base font-bold text-[#1F2937]">{t('portal.notificationsTitle')}</h2>
                   </div>
                   {unreadCount > 0 && (
                     <button
                       onClick={markAllNotificationsRead}
-                      className="text-xs font-medium text-slate-600 hover:text-[#0D1F3C]"
+                      className="text-xs font-medium text-slate-600 hover:text-[#1F2937]"
                     >
                       {t('portal.markAllRead')}
                     </button>
@@ -845,11 +845,11 @@ export const ClientPortal: React.FC = () => {
                     <div
                       key={n.id}
                       className={`p-3 rounded border text-xs ${
-                        n.read ? 'bg-white border-slate-100' : 'bg-[#FAF7EC] border-[#C59B27]/40'
+                        n.read ? 'bg-white border-slate-100' : 'bg-[#FDF6EC] border-[#E5A93B]/60'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-0.5">
-                        <span className="font-semibold text-[#0D1F3C]">{n.title}</span>
+                        <span className="font-semibold text-[#1F2937]">{n.title}</span>
                         <span className="font-mono text-[11px] text-slate-500">{n.timestamp}</span>
                       </div>
                       <p className="text-slate-600">{n.message}</p>
@@ -867,7 +867,7 @@ export const ClientPortal: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-[#0D1F3C]">
+              <h2 className="text-base font-bold text-[#1F2937]">
                 {t('portal.tabHoldings', { count: holdings.length })}
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -878,7 +878,7 @@ export const ClientPortal: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={openReleaseModal}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] rounded text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#D1871B] hover:bg-[#B87312] text-white rounded text-xs font-bold transition-colors"
               >
                 <Truck className="w-3.5 h-3.5" />
                 <span>{t('portal.btnReleaseMetals')}</span>
@@ -886,7 +886,7 @@ export const ClientPortal: React.FC = () => {
               {holdings.length > 0 && (
                 <button
                   onClick={downloadBarListCSV}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded text-xs font-semibold text-[#0D1F3C] hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded text-xs font-semibold text-[#1F2937] hover:bg-slate-50"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{t('portal.exportCsv')}</span>
@@ -928,12 +928,12 @@ export const ClientPortal: React.FC = () => {
                           <ResilientImage src={h.photo_url} alt={h.item_name} />
                         </button>
                       </td>
-                      <td className="py-3 px-4 font-semibold text-[#0D1F3C]">{h.item_name}</td>
+                      <td className="py-3 px-4 font-semibold text-[#1F2937]">{h.item_name}</td>
                       <td className="py-3 px-4 font-mono text-xs text-slate-700">{h.weight_or_carats}</td>
                       <td className="py-3 px-4 text-xs text-slate-700">{h.purity_or_grade}</td>
-                      <td className="py-3 px-4 font-mono text-xs text-[#0D1F3C]">{h.serial_number}</td>
+                      <td className="py-3 px-4 font-mono text-xs text-[#1F2937]">{h.serial_number}</td>
                       <td className="py-3 px-4 text-xs text-slate-600">{h.vault_bay}</td>
-                      <td className="py-3 px-4 text-right font-mono font-bold text-[#0D1F3C] tabular-nums">
+                      <td className="py-3 px-4 text-right font-mono font-bold text-[#1F2937] tabular-nums">
                         {formatMoney(h.usd_value)}
                       </td>
                     </tr>
@@ -949,18 +949,18 @@ export const ClientPortal: React.FC = () => {
       {activeTab === 'certificates' && (
         <div className="bg-white border border-slate-200 rounded p-5">
           <div className="border-b border-slate-100 pb-4 mb-4">
-            <h2 className="text-base font-bold text-[#0D1F3C]">Official Vault Safekeeping Certificate</h2>
+            <h2 className="text-base font-bold text-[#1F2937]">Official Vault Safekeeping Certificate</h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Custody certificate for {client.full_name} ({client.vault_id})
             </p>
           </div>
 
           {!certificate ? (
-            <div className="py-10 text-center bg-[#FAFBFD] border border-dashed border-slate-200 rounded text-sm text-slate-500">
+            <div className="py-10 text-center bg-[#F7F7F7] border border-dashed border-slate-200 rounded text-sm text-slate-500">
               No custody certificate active while portfolio value is $0.00.
             </div>
           ) : (
-            <div className="max-w-xl border-2 border-[#0D1F3C]/20 rounded-md p-5 bg-[#FAFBFD] space-y-4">
+            <div className="max-w-xl border border-[#E5E7EB] rounded-md p-5 bg-[#F7F7F7] space-y-4">
               <div className="pb-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <BullionStarLogo variant="light" size="sm" />
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
@@ -971,7 +971,7 @@ export const ClientPortal: React.FC = () => {
               <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div>
                   <span className="text-[11px] text-slate-500 block">Certificate Number</span>
-                  <span className="font-mono text-sm font-bold text-[#0D1F3C]">
+                  <span className="font-mono text-sm font-bold text-[#1F2937]">
                     {certificate.certificate_no}
                   </span>
                 </div>
@@ -981,7 +981,7 @@ export const ClientPortal: React.FC = () => {
               <dl className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <dt className="text-slate-500">Insured Value</dt>
-                  <dd className="font-mono text-base font-bold text-[#0D1F3C] tabular-nums">
+                  <dd className="font-mono text-base font-bold text-[#1F2937] tabular-nums">
                     {formatMoney(certificate.insured_value_usd)}
                   </dd>
                 </div>
@@ -1004,9 +1004,9 @@ export const ClientPortal: React.FC = () => {
               <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => setCertPreview(certificate)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#0D1F3C] hover:bg-[#193561] text-white text-xs font-semibold rounded"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#D1871B] hover:bg-[#B87312] text-white text-xs font-bold rounded"
                 >
-                  <FileCheck2 className="w-3.5 h-3.5 text-[#F2D06B]" />
+                  <FileCheck2 className="w-3.5 h-3.5" />
                   <span>View & Print</span>
                 </button>
                 <button
@@ -1026,7 +1026,7 @@ export const ClientPortal: React.FC = () => {
       {activeTab === 'photos' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 bg-white border border-slate-200 rounded p-4 space-y-2">
-            <h2 className="text-sm font-bold text-[#0D1F3C] pb-2 border-b border-slate-100">
+            <h2 className="text-sm font-bold text-[#1F2937] pb-2 border-b border-slate-100">
               Select Vaulted Item for Photo Audit
             </h2>
             {holdings.length === 0 ? (
@@ -1041,8 +1041,8 @@ export const ClientPortal: React.FC = () => {
                   }}
                   className={`w-full text-left p-3 rounded border transition-colors ${
                     activePhotoHolding?.id === h.id
-                      ? 'bg-[#0D1F3C] text-white border-[#0D1F3C]'
-                      : 'bg-white hover:bg-[#F8FAFC] border-slate-200 text-slate-800'
+                      ? 'bg-[#FDF6EC] text-[#1F2937] border-[#D1871B] shadow-xs'
+                      : 'bg-white hover:bg-[#F7F7F7] border-[#E5E7EB] text-[#1F2937]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs font-semibold">
@@ -1051,7 +1051,7 @@ export const ClientPortal: React.FC = () => {
                   </div>
                   <div
                     className={`text-[11px] font-mono mt-1 ${
-                      activePhotoHolding?.id === h.id ? 'text-[#F2D06B]' : 'text-slate-500'
+                      activePhotoHolding?.id === h.id ? 'text-[#D1871B] font-semibold' : 'text-[#6B7280]'
                     }`}
                   >
                     {h.serial_number}
@@ -1061,12 +1061,12 @@ export const ClientPortal: React.FC = () => {
             )}
           </div>
 
-          <div className="lg:col-span-8 bg-white border border-slate-200 rounded overflow-hidden">
+          <div className="lg:col-span-8 bg-white border border-[#E5E7EB] rounded overflow-hidden">
             {activePhotoHolding ? (
               <div>
-                <div className="px-5 py-3.5 bg-[#0D1F3C] text-white flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 py-3.5 bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <Camera className="w-4 h-4 text-[#F2D06B]" />
+                    <Camera className="w-4 h-4 text-[#D1871B]" />
                     <span className="text-sm font-bold">
                       Documentary Vault Verification · {activePhotoHolding.vault_bay}
                     </span>
@@ -1074,7 +1074,7 @@ export const ClientPortal: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setPhotoZoomed(!photoZoomed)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/20 rounded text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#F2F2F2] border border-[#D1D5DB] text-[#1F2937] rounded text-xs font-medium"
                     >
                       <ZoomIn className="w-3.5 h-3.5" />
                       <span>{photoZoomed ? 'Reset Zoom' : 'Inspect 2x Magnification'}</span>
@@ -1089,7 +1089,7 @@ export const ClientPortal: React.FC = () => {
                           subtitle: `${activePhotoHolding.serial_number} · ${activePhotoHolding.vault_bay}`,
                         });
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/20 rounded text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#F2F2F2] border border-[#D1D5DB] text-[#1F2937] rounded text-xs font-medium"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Full-Screen</span>
@@ -1101,7 +1101,7 @@ export const ClientPortal: React.FC = () => {
                           `${client.vault_id || 'Vault'}_${activePhotoHolding.serial_number}.jpg`
                         )
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] rounded text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#D1871B] hover:bg-[#B87312] text-white rounded text-xs font-bold"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download</span>
@@ -1127,11 +1127,11 @@ export const ClientPortal: React.FC = () => {
                 <div className="p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#F8FAFC] border-t border-slate-200 text-xs">
                   <div>
                     <span className="text-slate-500 block">Item Name</span>
-                    <span className="font-bold text-[#0D1F3C]">{activePhotoHolding.item_name}</span>
+                    <span className="font-bold text-[#1F2937]">{activePhotoHolding.item_name}</span>
                   </div>
                   <div>
                     <span className="text-slate-500 block">Stamped Serial / GIA</span>
-                    <span className="font-mono font-bold text-[#0D1F3C]">
+                    <span className="font-mono font-bold text-[#1F2937]">
                       {activePhotoHolding.serial_number}
                     </span>
                   </div>
@@ -1143,7 +1143,7 @@ export const ClientPortal: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-slate-500 block">Estimated Value</span>
-                    <span className="font-mono font-bold text-[#0D1F3C]">
+                    <span className="font-mono font-bold text-[#1F2937]">
                       {formatMoney(activePhotoHolding.usd_value)}
                     </span>
                   </div>
@@ -1163,7 +1163,7 @@ export const ClientPortal: React.FC = () => {
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-bold text-[#0D1F3C]">Photos &amp; Documents</h2>
+              <h2 className="text-base font-bold text-[#1F2937]">Photos &amp; Documents</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Physical intake photos, assay certificates, GIA dossiers, and custody receipts issued for {client.vault_id || 'your account'}
               </p>
@@ -1171,19 +1171,19 @@ export const ClientPortal: React.FC = () => {
             <button
               onClick={refreshClientSession}
               disabled={refreshingClient}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 hover:bg-slate-50 rounded text-xs font-semibold text-[#0D1F3C]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 hover:bg-slate-50 rounded text-xs font-semibold text-[#1F2937]"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#B38818] ${refreshingClient ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#D1871B] ${refreshingClient ? 'animate-spin' : ''}`} />
               <span>{refreshingClient ? 'Refreshing...' : 'Refresh Files'}</span>
             </button>
           </div>
 
           {uploadedMedia.length === 0 ? (
             <div className="bg-white border border-dashed border-slate-300 rounded-md p-12 text-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#F4F6F9] border border-slate-200 flex items-center justify-center mx-auto">
-                <FolderOpen className="w-6 h-6 text-[#B38818]" />
+              <div className="w-12 h-12 rounded-full bg-[#F7F7F7] border border-slate-200 flex items-center justify-center mx-auto">
+                <FolderOpen className="w-6 h-6 text-[#D1871B]" />
               </div>
-              <p className="text-sm font-semibold text-[#0D1F3C]">
+              <p className="text-sm font-semibold text-[#1F2937]">
                 No custom physical intake photos or signed documents uploaded yet.
               </p>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -1196,8 +1196,8 @@ export const ClientPortal: React.FC = () => {
               <div className="bg-white border border-slate-200 rounded p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-2">
-                    <ImageIcon className="w-4 h-4 text-[#B38818]" />
-                    <h3 className="text-base font-bold text-[#0D1F3C]">
+                    <ImageIcon className="w-4 h-4 text-[#D1871B]" />
+                    <h3 className="text-base font-bold text-[#1F2937]">
                       Uploaded Vault Asset Photos ({uploadedPhotos.length})
                     </h3>
                   </div>
@@ -1212,7 +1212,7 @@ export const ClientPortal: React.FC = () => {
                     {uploadedPhotos.map((item) => (
                       <div
                         key={item.id}
-                        className="border-2 border-[#0D1F3C]/15 rounded-md overflow-hidden bg-[#FAFBFD] flex flex-col justify-between shadow-xs"
+                        className="border border-[#E5E7EB] rounded-md overflow-hidden bg-[#F7F7F7] flex flex-col justify-between shadow-xs"
                       >
                         <div>
                           <div
@@ -1233,7 +1233,7 @@ export const ClientPortal: React.FC = () => {
                               referrerPolicy="no-referrer"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
-                            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-[#0A162B]/90 border border-[#C59B27]/50 text-[#F2D06B] text-[11px] font-bold">
+                            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-[#D1871B] text-white text-[11px] font-bold shadow-xs">
                               {photoBadgeLabel(item.category)}
                             </span>
                             <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-sm bg-black/70 text-white text-[11px] font-medium inline-flex items-center gap-1">
@@ -1242,8 +1242,8 @@ export const ClientPortal: React.FC = () => {
                             </span>
                           </div>
                           <div className="p-4">
-                            <h4 className="text-sm font-bold text-[#0D1F3C] leading-snug">{item.title}</h4>
-                            <p className="text-[11px] font-mono text-slate-500 mt-1">
+                            <h4 className="text-sm font-bold text-[#1F2937] leading-snug">{item.title}</h4>
+                            <p className="text-[11px] font-mono text-[#6B7280] mt-1">
                               Uploaded {new Date(item.uploaded_at).toLocaleDateString()}
                             </p>
                           </div>
@@ -1260,14 +1260,14 @@ export const ClientPortal: React.FC = () => {
                                 subtitle: `Uploaded ${new Date(item.uploaded_at).toLocaleDateString()}`,
                               });
                             }}
-                            className="flex-1 py-2 px-3 bg-[#0D1F3C] hover:bg-[#193561] text-white text-xs font-semibold rounded inline-flex items-center justify-center gap-1.5"
+                            className="flex-1 py-2 px-3 bg-[#D1871B] hover:bg-[#B87312] text-white text-xs font-bold rounded inline-flex items-center justify-center gap-1.5"
                           >
-                            <ZoomIn className="w-3.5 h-3.5 text-[#F2D06B]" />
+                            <ZoomIn className="w-3.5 h-3.5" />
                             <span>Full-Screen Zoom</span>
                           </button>
                           <button
                             onClick={() => triggerDownload(item.file_url, item.file_name || `${item.title}.jpg`)}
-                            className="py-2 px-3 border border-slate-300 hover:bg-white text-[#0D1F3C] text-xs font-semibold rounded inline-flex items-center gap-1.5"
+                            className="py-2 px-3 border border-[#D1D5DB] hover:bg-[#F7F7F7] text-[#1F2937] text-xs font-semibold rounded inline-flex items-center gap-1.5"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>Download</span>
@@ -1280,18 +1280,18 @@ export const ClientPortal: React.FC = () => {
               </div>
 
               {/* Section B: Official Vault Documents & Certificates */}
-              <div className="bg-white border border-slate-200 rounded p-5 space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="bg-white border border-[#E5E7EB] rounded p-5 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#B38818]" />
-                    <h3 className="text-base font-bold text-[#0D1F3C]">
+                    <FileText className="w-4 h-4 text-[#D1871B]" />
+                    <h3 className="text-base font-bold text-[#1F2937]">
                       Official Vault Documents &amp; Certificates ({uploadedDocuments.length})
                     </h3>
                   </div>
                 </div>
 
                 {uploadedDocuments.length === 0 ? (
-                  <p className="text-xs text-slate-500 py-4">
+                  <p className="text-xs text-[#6B7280] py-4">
                     No official vault certificates or PDF documents uploaded yet.
                   </p>
                 ) : (
@@ -1299,36 +1299,36 @@ export const ClientPortal: React.FC = () => {
                     {uploadedDocuments.map((doc) => (
                       <div
                         key={doc.id}
-                        className="border border-slate-200 rounded p-4 bg-[#FAFBFD] flex flex-col justify-between gap-4"
+                        className="border border-[#E5E7EB] rounded p-4 bg-[#F7F7F7] flex flex-col justify-between gap-4"
                       >
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded bg-[#0D1F3C] text-[#F2D06B] flex items-center justify-center shrink-0">
+                          <div className="w-10 h-10 rounded bg-[#FDF6EC] border border-[#E5A93B]/60 text-[#D1871B] flex items-center justify-center shrink-0">
                             <FileText className="w-5 h-5" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="inline-block px-2 py-0.5 rounded-sm bg-[#FAF7EC] border border-[#C59B27]/40 text-[#9A720F] text-[10px] font-bold uppercase tracking-wide mb-1">
+                            <span className="inline-block px-2 py-0.5 rounded-sm bg-[#FDF6EC] border border-[#E5A93B]/60 text-[#B87312] text-[10px] font-bold uppercase tracking-wide mb-1">
                               {docBadgeLabel(doc.category)}
                             </span>
-                            <h4 className="text-sm font-bold text-[#0D1F3C] leading-snug break-words">
+                            <h4 className="text-sm font-bold text-[#1F2937] leading-snug break-words">
                               {doc.title}
                             </h4>
-                            <p className="text-[11px] font-mono text-slate-500 mt-1 truncate">
+                            <p className="text-[11px] font-mono text-[#6B7280] mt-1 truncate">
                               {doc.file_name || 'Vault Document'} · {new Date(doc.uploaded_at).toLocaleDateString()}
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2 pt-3 border-t border-slate-200">
+                        <div className="flex items-center gap-2 pt-3 border-t border-[#E5E7EB]">
                           <button
                             onClick={() => setPreviewDoc(doc)}
-                            className="flex-1 py-2 px-3 bg-[#0D1F3C] hover:bg-[#193561] text-white text-xs font-semibold rounded inline-flex items-center justify-center gap-1.5"
+                            className="flex-1 py-2 px-3 bg-white hover:bg-[#FDF6EC] border border-[#D1871B] text-[#D1871B] text-xs font-bold rounded inline-flex items-center justify-center gap-1.5"
                           >
-                            <ExternalLink className="w-3.5 h-3.5 text-[#F2D06B]" />
+                            <ExternalLink className="w-3.5 h-3.5" />
                             <span>View Document</span>
                           </button>
                           <button
                             onClick={() => triggerDownload(doc.file_url, doc.file_name || doc.title)}
-                            className="py-2 px-3 bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] text-xs font-bold rounded inline-flex items-center gap-1.5"
+                            className="py-2 px-3 bg-[#D1871B] hover:bg-[#B87312] text-white text-xs font-bold rounded inline-flex items-center gap-1.5"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>Download</span>
@@ -1346,20 +1346,20 @@ export const ClientPortal: React.FC = () => {
 
       {/* TAB 5: Audit & Insurance Reports */}
       {activeTab === 'audits' && (
-        <div className="bg-white border border-slate-200 rounded p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+        <div className="bg-white border border-[#E5E7EB] rounded p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] pb-4 mb-4">
             <div>
-              <h2 className="text-base font-bold text-[#0D1F3C]">
+              <h2 className="text-base font-bold text-[#1F2937]">
                 Independent Depository Audit & All-Risks Specie Insurance
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#6B7280] mt-0.5">
                 Singapore Vault at 45 New Bridge Road · Audited by Bureau Veritas Singapore & BDO LLP
               </p>
             </div>
             {holdings.length > 0 && (
               <button
                 onClick={downloadBarListCSV}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] font-semibold text-xs rounded"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#D1871B] hover:bg-[#B87312] text-white font-bold text-xs rounded"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Holdings CSV</span>
@@ -1369,9 +1369,9 @@ export const ClientPortal: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {AUDIT_REPORTS.map((rep) => (
-              <div key={rep.id} className="border border-slate-200 rounded p-5 bg-[#FAFBFD] space-y-3">
+              <div key={rep.id} className="border border-slate-200 rounded p-5 bg-[#F7F7F7] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-semibold text-[#B38818]">
+                  <span className="text-xs font-mono font-semibold text-[#D1871B]">
                     Policy #{rep.insurancePolicyId}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
@@ -1379,7 +1379,7 @@ export const ClientPortal: React.FC = () => {
                     <span>{rep.status}</span>
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[#0D1F3C]">{rep.auditor}</h3>
+                <h3 className="text-base font-bold text-[#1F2937]">{rep.auditor}</h3>
                 <p className="text-xs text-slate-600">{rep.scope}</p>
                 <dl className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 text-xs">
                   <div>
@@ -1398,7 +1398,7 @@ export const ClientPortal: React.FC = () => {
                   </div>
                   <div>
                     <dt className="text-slate-500">Policy Coverage Limit</dt>
-                    <dd className="font-mono font-bold text-[#0D1F3C] tabular-nums">
+                    <dd className="font-mono font-bold text-[#1F2937] tabular-nums">
                       {formatMoney(rep.coverageLimitUSD)}
                     </dd>
                   </div>
@@ -1414,16 +1414,16 @@ export const ClientPortal: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded overflow-hidden">
           <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-[#0D1F3C]">{t('portal.txTitle')}</h2>
+              <h2 className="text-base font-bold text-[#1F2937]">{t('portal.txTitle')}</h2>
               <p className="text-xs text-slate-500">{t('portal.txSubtitle')}</p>
             </div>
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <button
                 onClick={refreshClientTransactions}
                 disabled={transactionsLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-xs font-semibold text-[#0D1F3C]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 border border-slate-300 hover:bg-slate-50 rounded text-xs font-semibold text-[#1F2937]"
               >
-                <RefreshCw className={`w-3.5 h-3.5 text-[#B38818] ${transactionsLoading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 text-[#D1871B] ${transactionsLoading ? 'animate-spin' : ''}`} />
                 <span>{transactionsLoading ? t('common.refreshing') : t('common.refresh')}</span>
               </button>
               <div className="relative flex-1 sm:flex-none">
@@ -1508,7 +1508,7 @@ export const ClientPortal: React.FC = () => {
                           {tx.created_at ? new Date(tx.created_at).toLocaleString() : '-'}
                         </td>
                         <td className="py-3 px-4">
-                          <div className="font-bold text-[#0D1F3C]">{tx.tx_type}</div>
+                          <div className="font-bold text-[#1F2937]">{tx.tx_type}</div>
                           {tx.asset_summary && (
                             <div className="text-[11px] text-slate-600 mt-0.5">{tx.asset_summary}</div>
                           )}
@@ -1538,8 +1538,8 @@ export const ClientPortal: React.FC = () => {
                         <td className="py-3 px-4 whitespace-nowrap">
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border text-[11px] font-bold ${
-                              isPending
-                                ? 'bg-amber-50 border-amber-300 text-amber-800'
+                                isPending
+                                ? 'bg-[#FDF6EC] border-[#E5A93B]/70 text-[#B87312]'
                                 : isDeclined
                                 ? 'bg-rose-50 border-rose-300 text-rose-700'
                                 : isCancelled
@@ -1557,7 +1557,7 @@ export const ClientPortal: React.FC = () => {
                             <span>{statusLabel}</span>
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-end font-mono font-bold text-[#0D1F3C] tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-4 text-end font-mono font-bold text-[#1F2937] tabular-nums whitespace-nowrap">
                           {tx.amount_usd > 0 ? formatMoney(tx.amount_usd) : 'Vault Intake'}
                         </td>
                         <td className="py-3 px-4 text-end whitespace-nowrap">
@@ -1624,7 +1624,7 @@ export const ClientPortal: React.FC = () => {
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-bold text-[#0D1F3C]">{t('portal.securityTitle')}</h2>
+              <h2 className="text-base font-bold text-[#1F2937]">{t('portal.securityTitle')}</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Manage login credentials, verified depository email, and mandatory 6-digit Email OTP protection for {client.vault_id || 'your account'}.
               </p>
@@ -1638,8 +1638,8 @@ export const ClientPortal: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Card 1: Change Account Password */}
             <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
-              <div className="bg-[#0D1F3C] px-5 py-3.5 text-white flex items-center gap-2">
-                <KeyRound className="w-4 h-4 text-[#F2D06B]" />
+              <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-5 py-3.5 text-[#1F2937] flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-[#D1871B]" />
                 <h3 className="text-sm font-bold">{t('portal.changePassword')}</h3>
               </div>
               <form
@@ -1684,7 +1684,7 @@ export const ClientPortal: React.FC = () => {
                       value={secNewPassword}
                       onChange={(e) => setSecNewPassword(e.target.value)}
                       placeholder="Minimum 6 characters"
-                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                     />
                   </div>
                   <div>
@@ -1701,7 +1701,7 @@ export const ClientPortal: React.FC = () => {
                       value={secConfirmPassword}
                       onChange={(e) => setSecConfirmPassword(e.target.value)}
                       placeholder="Re-enter new password"
-                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                     />
                   </div>
 
@@ -1723,7 +1723,7 @@ export const ClientPortal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={secPwdBusy}
-                  className="w-full py-2.5 bg-[#0D1F3C] hover:bg-[#193561] disabled:opacity-60 text-white font-semibold text-xs sm:text-sm rounded transition-colors"
+                  className="w-full py-2.5 bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-60 text-white font-bold text-xs sm:text-sm rounded transition-colors"
                 >
                   {secPwdBusy ? 'Updating Password...' : 'Update Password'}
                 </button>
@@ -1731,9 +1731,9 @@ export const ClientPortal: React.FC = () => {
             </div>
 
             {/* Card 2: Update Registered Email */}
-            <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
-              <div className="bg-[#0D1F3C] px-5 py-3.5 text-white flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#F2D06B]" />
+            <div className="bg-white border border-[#E5E7EB] rounded overflow-hidden flex flex-col">
+              <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-5 py-3.5 text-[#1F2937] flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#D1871B]" />
                 <h3 className="text-sm font-bold">{t('portal.updateEmail')}</h3>
               </div>
               <form
@@ -1787,7 +1787,7 @@ export const ClientPortal: React.FC = () => {
                 <div className="space-y-3.5">
                   <div className="text-xs bg-[#F8FAFC] border border-slate-200 rounded p-2.5">
                     <span className="text-slate-500 block">Current Registered Email</span>
-                    <span className="font-semibold text-[#0D1F3C] break-all">{client.email}</span>
+                    <span className="font-semibold text-[#1F2937] break-all">{client.email}</span>
                   </div>
 
                   <div>
@@ -1804,7 +1804,7 @@ export const ClientPortal: React.FC = () => {
                       value={secNewEmail}
                       onChange={(e) => setSecNewEmail(e.target.value)}
                       placeholder="new.address@domain.com"
-                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C] disabled:bg-slate-50"
+                      className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm border border-slate-300 rounded focus:outline-none focus:border-[#D1871B] disabled:bg-slate-50"
                     />
                   </div>
 
@@ -1824,7 +1824,7 @@ export const ClientPortal: React.FC = () => {
                         value={secEmailOtpCode}
                         onChange={(e) => setSecEmailOtpCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
                         placeholder="000000"
-                        className="w-full px-3 py-2 text-center text-base font-mono font-bold tracking-[0.35em] border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2 text-center text-base font-mono font-bold tracking-[0.35em] border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                       <p className="text-[11px] text-slate-500 mt-1">
                         Enter the 6-digit confirmation code sent to {secNewEmail.trim()}.
@@ -1864,7 +1864,7 @@ export const ClientPortal: React.FC = () => {
                   <button
                     type="submit"
                     disabled={secEmailBusy}
-                    className="flex-1 py-2.5 bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-60 text-[#0A162B] font-bold text-xs sm:text-sm rounded transition-colors"
+                    className="flex-1 py-2.5 bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-60 text-white font-bold text-xs sm:text-sm rounded transition-colors"
                   >
                     {secEmailBusy
                       ? 'Verifying...'
@@ -1877,9 +1877,9 @@ export const ClientPortal: React.FC = () => {
             </div>
 
             {/* Card 3: Two-Factor Email OTP Status & Strict Sign-Out */}
-            <div className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col">
-              <div className="bg-[#0A162B] px-5 py-3.5 text-white flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#F2D06B]" />
+            <div className="bg-white border border-[#E5E7EB] rounded overflow-hidden flex flex-col">
+              <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-5 py-3.5 text-[#1F2937] flex items-center gap-2">
+                <Lock className="w-4 h-4 text-[#D1871B]" />
                 <h3 className="text-sm font-bold">{t('portal.twoFactorCard')}</h3>
               </div>
               <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
@@ -1894,10 +1894,10 @@ export const ClientPortal: React.FC = () => {
                     </p>
                   </div>
 
-                  <dl className="divide-y divide-slate-100 text-xs border border-slate-200 rounded px-3 bg-[#FAFBFD]">
+                  <dl className="divide-y divide-slate-100 text-xs border border-slate-200 rounded px-3 bg-[#F7F7F7]">
                     <div className="py-2.5 flex items-center justify-between gap-2">
                       <dt className="text-slate-500">Vault Account ID</dt>
-                      <dd className="font-mono font-bold text-[#0D1F3C]">{client.vault_id || 'BS-SG'}</dd>
+                      <dd className="font-mono font-bold text-[#1F2937]">{client.vault_id || 'BS-SG'}</dd>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-2">
                       <dt className="text-slate-500">Last Sign-In Timestamp</dt>
@@ -1927,35 +1927,35 @@ export const ClientPortal: React.FC = () => {
       {/* Official Certificate Modal */}
       {certPreview && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white border-2 border-[#0D1F3C] rounded-md w-[94vw] max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div className="bg-[#0D1F3C] text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 no-print">
+          <div className="bg-white border-2 border-[#D1871B] rounded-md w-[94vw] max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 no-print">
               <div className="flex items-center gap-2 min-w-0">
-                <FileCheck2 className="w-5 h-5 text-[#F2D06B] shrink-0" />
+                <FileCheck2 className="w-5 h-5 text-[#D1871B] shrink-0" />
                 <span className="font-bold text-sm truncate">Official Vault Safekeeping Certificate</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => downloadCertificateTxt(certPreview)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#F2F2F2] border border-[#D1D5DB] text-[#1F2937] rounded text-xs font-semibold"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
                 </button>
                 <button
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#C59B27] text-[#0A162B] rounded text-xs font-bold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D1871B] hover:bg-[#B87312] text-white rounded text-xs font-bold"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print</span>
                 </button>
-                <button onClick={() => setCertPreview(null)} aria-label="Close certificate" className="p-1 hover:bg-white/10 rounded">
+                <button onClick={() => setCertPreview(null)} aria-label="Close certificate" className="p-1 text-[#555555] hover:bg-[#E5E7EB] rounded">
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
             <div className="p-5 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#C59B27] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#D1871B] pb-4">
                 <div className="space-y-1.5">
                   <BullionStarLogo variant="light" size="md" />
                   <p className="text-xs text-slate-500">
@@ -1964,7 +1964,7 @@ export const ClientPortal: React.FC = () => {
                 </div>
                 <div className="sm:text-right">
                   <span className="text-[11px] text-slate-500 block">Certificate Number</span>
-                  <span className="font-mono text-sm font-bold text-[#0D1F3C] break-all">
+                  <span className="font-mono text-sm font-bold text-[#1F2937] break-all">
                     {certPreview.certificate_no}
                   </span>
                 </div>
@@ -1973,17 +1973,17 @@ export const ClientPortal: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="text-slate-500 block">Legal Title Holder</span>
-                  <span className="font-bold text-sm text-[#0D1F3C]">{client.full_name}</span>
+                  <span className="font-bold text-sm text-[#1F2937]">{client.full_name}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block">Vault Account ID</span>
-                  <span className="font-mono font-bold text-sm text-[#0D1F3C]">{client.vault_id}</span>
+                  <span className="font-mono font-bold text-sm text-[#1F2937]">{client.vault_id}</span>
                 </div>
 
                 <div className="col-span-2 bg-[#F8FAFC] border border-slate-200 rounded p-4 space-y-2">
                   <div className="flex justify-between gap-4">
                     <span className="text-slate-500">Insured Custody Value</span>
-                    <span className="font-mono font-bold text-[#0D1F3C]">
+                    <span className="font-mono font-bold text-[#1F2937]">
                       {formatMoney(certPreview.insured_value_usd)}
                     </span>
                   </div>
@@ -2037,12 +2037,12 @@ export const ClientPortal: React.FC = () => {
         return (
           <div className="fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-3 sm:p-4 no-print">
             <div className="bg-white border border-slate-200 rounded-md w-[94vw] max-w-xl overflow-hidden shadow-xl max-h-[90vh] flex flex-col">
-              <div className="bg-[#0D1F3C] text-white px-5 py-4 flex items-center justify-between shrink-0">
+              <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] px-5 py-4 flex items-center justify-between shrink-0">
                 <div>
                   <h3 className="font-bold text-base">
                     {fundingAction === 'Deposit' ? 'Deposit Cash Funds' : 'Withdraw Cash Balance'}
                   </h3>
-                  <p className="text-[11px] text-[#F2D06B]">
+                  <p className="text-[11px] font-semibold text-[#D1871B]">
                     {fundingAction === 'Deposit'
                       ? 'Originating account verification + Treasury instructions + 6-Digit Email OTP'
                       : 'Destination bank/wallet verification + 6-Digit Email OTP'}
@@ -2051,7 +2051,7 @@ export const ClientPortal: React.FC = () => {
                 <button
                   onClick={() => setFundingModal(false)}
                   aria-label="Close funding modal"
-                  className="p-1 hover:bg-white/10 rounded"
+                  className="p-1 text-[#555555] hover:bg-[#E5E7EB] rounded"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -2120,7 +2120,7 @@ export const ClientPortal: React.FC = () => {
                         );
                       }}
                       className={`py-2 text-xs font-bold rounded-sm transition-colors ${
-                        fundingAction === act ? 'bg-[#0D1F3C] text-white' : 'text-slate-600'
+                        fundingAction === act ? 'bg-[#D1871B] text-white' : 'text-[#555555]'
                       }`}
                     >
                       {act} Funds
@@ -2177,7 +2177,7 @@ export const ClientPortal: React.FC = () => {
                     <div className="bg-[#F8FAFC] border border-slate-200 rounded px-3.5 py-2.5 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-600">Available Withdrawable Cash</span>
-                        <span className="font-mono font-bold text-[#0D1F3C] tabular-nums">
+                        <span className="font-mono font-bold text-[#1F2937] tabular-nums">
                           {formatMoney(cashUSD)}
                         </span>
                       </div>
@@ -2185,7 +2185,7 @@ export const ClientPortal: React.FC = () => {
                         <div className="pt-1.5 border-t border-slate-200 space-y-1 text-[11px] text-slate-600">
                           <div className="flex items-center justify-between">
                             <span>Projected Cash Balance After Request:</span>
-                            <span className="font-mono font-bold text-[#0D1F3C]">
+                            <span className="font-mono font-bold text-[#1F2937]">
                               {formatMoney(estAfterCash)}
                             </span>
                           </div>
@@ -2229,7 +2229,7 @@ export const ClientPortal: React.FC = () => {
                         )
                       );
                     }}
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm font-semibold border border-slate-300 rounded bg-white text-[#1F2937]"
                   >
                     {SETTLEMENT_RAILS.map((rail) => (
                       <option key={rail} value={rail}>
@@ -2241,26 +2241,26 @@ export const ClientPortal: React.FC = () => {
 
                 {/* Receiving Treasury Instructions for Deposit */}
                 {treasuryInfo && (
-                  <div className="bg-[#0A162B] text-white rounded p-4 space-y-2 text-xs">
-                    <div className="flex items-center gap-1.5 text-[#F2D06B] font-bold">
+                  <div className="bg-[#FDF6EC] border border-[#E5A93B]/60 text-[#1F2937] rounded p-4 space-y-2 text-xs">
+                    <div className="flex items-center gap-1.5 text-[#B87312] font-bold">
                       <Building2 className="w-4 h-4" />
                       <span>{treasuryInfo.headline}</span>
                     </div>
-                    <div className="space-y-1 border-t border-white/10 pt-2 text-[11px]">
+                    <div className="space-y-1 border-t border-[#E5A93B]/40 pt-2 text-[11px]">
                       {treasuryInfo.rows.map((r) => (
                         <div key={r.label} className="flex justify-between gap-3">
-                          <span className="text-slate-300 shrink-0">{r.label}:</span>
-                          <span className="font-mono text-right break-all">{r.value}</span>
+                          <span className="text-[#555555] shrink-0">{r.label}:</span>
+                          <span className="font-mono font-semibold text-[#1F2937] text-right break-all">{r.value}</span>
                         </div>
                       ))}
                     </div>
-                    <p className="text-[11px] text-slate-300 pt-1">{treasuryInfo.note}</p>
+                    <p className="text-[11px] text-[#555555] pt-1">{treasuryInfo.note}</p>
                   </div>
                 )}
 
                 {/* Dynamic Rail-Specific Account Fields */}
                 <div className="border-t border-slate-200 pt-3 space-y-3">
-                  <p className="text-xs font-bold text-[#0D1F3C]">
+                  <p className="text-xs font-bold text-[#1F2937]">
                     {fundingAction === 'Withdraw'
                       ? `Destination Account Details (${fundingRail})`
                       : `Originating Sender Account Details (${fundingRail})`}
@@ -2298,7 +2298,7 @@ export const ClientPortal: React.FC = () => {
                               setFundingFields((prev) => ({ ...prev, [field.key]: e.target.value }))
                             }
                             placeholder={field.placeholder}
-                            className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                            className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                           />
                         )}
                       </div>
@@ -2325,7 +2325,7 @@ export const ClientPortal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={fundingBusy || !canContinueFunding}
-                  className="w-full py-2.5 bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-50 text-[#0A162B] font-bold text-sm rounded transition-colors"
+                  className="w-full py-2.5 bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-50 text-white font-bold text-sm rounded transition-colors"
                 >
                   {fundingBusy
                     ? 'Sending 6-Digit Email OTP...'
@@ -2366,21 +2366,21 @@ export const ClientPortal: React.FC = () => {
         return (
           <div className="fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-3 sm:p-4 no-print">
             <div className="bg-white border border-slate-200 rounded-md w-[94vw] max-w-xl overflow-hidden shadow-xl max-h-[90vh] flex flex-col">
-              <div className="bg-[#0D1F3C] text-white px-5 py-4 flex items-center justify-between shrink-0">
+              <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] px-5 py-4 flex items-center justify-between shrink-0">
                 <div>
                   <h3 className="font-bold text-base">
                     {tradeSide === 'Buy'
                       ? 'Buy Gold, Silver or GIA Diamonds'
                       : 'Sell Vault Bullion / Diamonds'}
                   </h3>
-                  <p className="text-[11px] text-[#F2D06B]">
+                  <p className="text-[11px] font-semibold text-[#D1871B]">
                     Payment rail verification + Mandatory 6-Digit Email OTP
                   </p>
                 </div>
                 <button
                   onClick={() => setTradeModal(false)}
                   aria-label="Close trade modal"
-                  className="p-1 hover:bg-white/10 rounded"
+                  className="p-1 text-[#555555] hover:bg-[#E5E7EB] rounded"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -2454,7 +2454,7 @@ export const ClientPortal: React.FC = () => {
                         }
                       }}
                       className={`py-2 text-xs font-bold rounded-sm transition-colors ${
-                        tradeSide === side ? 'bg-[#0D1F3C] text-white' : 'text-slate-600'
+                        tradeSide === side ? 'bg-[#D1871B] text-white' : 'text-[#555555]'
                       }`}
                     >
                       {side} Gold / Silver / Diamonds
@@ -2497,7 +2497,7 @@ export const ClientPortal: React.FC = () => {
                     {tradeSide === 'Buy' ? 'Order Total' : 'Estimated Liquidation Value'} (Cash Avail:{' '}
                     {formatMoney(cashUSD)})
                   </span>
-                  <span className="font-mono text-sm font-bold text-[#0D1F3C] tabular-nums">
+                  <span className="font-mono text-sm font-bold text-[#1F2937] tabular-nums">
                     {formatMoney(estUSD)}
                   </span>
                 </div>
@@ -2526,7 +2526,7 @@ export const ClientPortal: React.FC = () => {
                         setTradeFields({});
                       }
                     }}
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#1F2937]"
                   >
                     {BUY_PAYMENT_METHODS.map((m) => (
                       <option key={m} value={m}>
@@ -2537,10 +2537,10 @@ export const ClientPortal: React.FC = () => {
                 </div>
 
                 {tradePaymentMethod === 'Available Cash Balance' ? (
-                  <div className="border border-slate-200 rounded p-3 bg-[#FAFBFD] text-xs space-y-1">
+                  <div className="border border-slate-200 rounded p-3 bg-[#F7F7F7] text-xs space-y-1">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Available Vault Cash</span>
-                      <span className="font-mono font-bold text-[#0D1F3C]">{formatMoney(cashUSD)}</span>
+                      <span className="font-mono font-bold text-[#1F2937]">{formatMoney(cashUSD)}</span>
                     </div>
                     {!hasCashForBuy && (
                       <p className="text-rose-700 font-medium">
@@ -2551,16 +2551,16 @@ export const ClientPortal: React.FC = () => {
                 ) : (
                   <>
                     {tradeTreasuryInfo && (
-                      <div className="bg-[#0A162B] text-white rounded p-3.5 space-y-2 text-[11px]">
-                        <div className="flex items-center gap-1.5 text-[#F2D06B] font-bold">
+                      <div className="bg-[#FDF6EC] border border-[#E5A93B]/60 text-[#1F2937] rounded p-3.5 space-y-2 text-[11px]">
+                        <div className="flex items-center gap-1.5 text-[#B87312] font-bold">
                           <Building2 className="w-4 h-4" />
                           <span>{tradeTreasuryInfo.headline}</span>
                         </div>
-                        <div className="space-y-1 border-t border-white/10 pt-2">
+                        <div className="space-y-1 border-t border-[#E5A93B]/40 pt-2">
                           {tradeTreasuryInfo.rows.map((r) => (
                             <div key={r.label} className="flex justify-between gap-2">
-                              <span className="text-slate-300 shrink-0">{r.label}:</span>
-                              <span className="font-mono text-right break-all">{r.value}</span>
+                              <span className="text-[#555555] shrink-0">{r.label}:</span>
+                              <span className="font-mono font-semibold text-[#1F2937] text-right break-all">{r.value}</span>
                             </div>
                           ))}
                         </div>
@@ -2568,7 +2568,7 @@ export const ClientPortal: React.FC = () => {
                     )}
 
                     <div className="space-y-3 pt-1">
-                      <p className="text-xs font-bold text-[#0D1F3C]">
+                      <p className="text-xs font-bold text-[#1F2937]">
                         {tradeSide === 'Buy'
                           ? `Originating Payment Account / Wallet Details (${tradePaymentMethod})`
                           : `Destination Payout Account Details (${tradePaymentMethod})`}
@@ -2612,7 +2612,7 @@ export const ClientPortal: React.FC = () => {
                                   }))
                                 }
                                 placeholder={field.placeholder}
-                                className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                                className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                               />
                             )}
                           </div>
@@ -2632,7 +2632,7 @@ export const ClientPortal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={tradeBusy || !canContinueTrade}
-                  className="w-full py-3 sm:py-2.5 min-h-[44px] bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-50 text-[#0A162B] font-bold text-sm rounded transition-colors"
+                  className="w-full py-3 sm:py-2.5 min-h-[44px] bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-50 text-white font-bold text-sm rounded transition-colors"
                 >
                   {tradeBusy
                     ? 'Sending 6-Digit Email OTP...'
@@ -2647,13 +2647,13 @@ export const ClientPortal: React.FC = () => {
       {/* Physical Gold / Bullion Vault Deposit Modal (Regional Intake Appointment) */}
       {physicalModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-3 sm:p-4 no-print">
-          <div className="bg-white border border-slate-200 rounded-md w-[94vw] max-w-xl overflow-hidden shadow-xl max-h-[90vh] flex flex-col">
-            <div className="bg-[#0D1F3C] text-white px-5 py-4 flex items-center justify-between shrink-0">
+          <div className="bg-white border border-[#E5E7EB] rounded-md w-[94vw] max-w-xl overflow-hidden shadow-xl max-h-[90vh] flex flex-col">
+            <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] px-5 py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <Vault className="w-5 h-5 text-[#F2D06B]" />
+                <Vault className="w-5 h-5 text-[#D1871B]" />
                 <div>
                   <h3 className="font-bold text-base">Deposit Physical Gold / Bullion</h3>
-                  <p className="text-[11px] text-[#F2D06B]">
+                  <p className="text-[11px] font-semibold text-[#D1871B]">
                     Insured Intake, Ultrasonic Assay &amp; Custody Allocation Appointment
                   </p>
                 </div>
@@ -2661,7 +2661,7 @@ export const ClientPortal: React.FC = () => {
               <button
                 onClick={() => setPhysicalModal(false)}
                 aria-label="Close physical bullion deposit modal"
-                className="p-1 hover:bg-white/10 rounded"
+                className="p-1 text-[#555555] hover:bg-[#E5E7EB] rounded"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2707,8 +2707,8 @@ export const ClientPortal: React.FC = () => {
               }}
               className="p-5 space-y-4 overflow-y-auto"
             >
-              <div className="bg-[#FAF7EC] border border-[#C59B27]/40 rounded p-3.5 text-xs text-slate-700 leading-relaxed">
-                <strong className="text-[#0D1F3C] block mb-0.5">
+              <div className="bg-[#FDF6EC] border border-[#E5A93B]/60 rounded p-3.5 text-xs text-slate-700 leading-relaxed">
+                <strong className="text-[#1F2937] block mb-0.5">
                   Insured Intake &amp; Assay Protocol Required
                 </strong>
                 Physical gold, silver, platinum, or GIA diamond deposits cannot be credited remotely. Book a private intake &amp; ultrasonic XRF assay appointment at your nearest regional vault facility below.
@@ -2722,7 +2722,7 @@ export const ClientPortal: React.FC = () => {
                   <select
                     value={physRegion}
                     onChange={(e) => setPhysRegion(e.target.value)}
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#1F2937]"
                   >
                     {VAULT_FACILITY_REGIONS.map((region) => (
                       <option key={region} value={region}>
@@ -2739,7 +2739,7 @@ export const ClientPortal: React.FC = () => {
                   <select
                     value={physAssetType}
                     onChange={(e) => setPhysAssetType(e.target.value)}
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#1F2937]"
                   >
                     {PHYSICAL_DEPOSIT_ASSET_TYPES.map((asset) => (
                       <option key={asset} value={asset}>
@@ -2759,7 +2759,7 @@ export const ClientPortal: React.FC = () => {
                     value={physEstimatedWeight}
                     onChange={(e) => setPhysEstimatedWeight(e.target.value)}
                     placeholder="e.g. 5 kg (5x 1 kg Gold Bars)"
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
 
@@ -2775,7 +2775,7 @@ export const ClientPortal: React.FC = () => {
                       min={new Date().toISOString().split('T')[0]}
                       value={physPreferredDate}
                       onChange={(e) => setPhysPreferredDate(e.target.value)}
-                      className="w-full pl-8 pr-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                      className="w-full pl-8 pr-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                     />
                   </div>
                 </div>
@@ -2790,7 +2790,7 @@ export const ClientPortal: React.FC = () => {
                     value={physPhone}
                     onChange={(e) => setPhysPhone(e.target.value)}
                     placeholder="+65 9123 4567"
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
 
@@ -2804,7 +2804,7 @@ export const ClientPortal: React.FC = () => {
                     value={physEmail}
                     onChange={(e) => setPhysEmail(e.target.value)}
                     placeholder="client@domain.com"
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
 
@@ -2817,7 +2817,7 @@ export const ClientPortal: React.FC = () => {
                     value={physNotes}
                     onChange={(e) => setPhysNotes(e.target.value)}
                     placeholder="Optional refiner brands, serial list, or armored courier carrier (e.g. Brink's / Malca-Amit)"
-                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
               </div>
@@ -2827,11 +2827,11 @@ export const ClientPortal: React.FC = () => {
                   type="checkbox"
                   checked={physSendEmailCopy}
                   onChange={(e) => setPhysSendEmailCopy(e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 text-[#0D1F3C]"
+                  className="mt-0.5 rounded border-slate-300 text-[#1F2937]"
                 />
                 <span>
                   Send vault intake appointment confirmation directly to BullionStar Custody Desk (
-                  <strong className="text-[#0D1F3C]">info@bullionstar.in.net</strong>) upon OTP verification.
+                  <strong className="text-[#1F2937]">info@bullionstar.in.net</strong>) upon OTP verification.
                 </span>
               </label>
 
@@ -2851,7 +2851,7 @@ export const ClientPortal: React.FC = () => {
                   !physPhone.trim() ||
                   !physEmail.trim()
                 }
-                className="w-full py-2.5 bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-50 text-[#0A162B] font-bold text-sm rounded transition-colors"
+                className="w-full py-2.5 bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-50 text-white font-bold text-sm rounded transition-colors"
               >
                 {physBusy
                   ? 'Sending 6-Digit Email OTP...'
@@ -2933,14 +2933,14 @@ export const ClientPortal: React.FC = () => {
         return (
           <div className="fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-3 sm:p-4 no-print">
             <div className="bg-white border border-slate-200 rounded-md w-[94vw] max-w-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
-              <div className="bg-[#0A162B] text-white px-5 py-4 flex items-center justify-between shrink-0">
+              <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] px-5 py-4 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <Truck className="w-5 h-5 text-[#F2D06B]" />
+                  <Truck className="w-5 h-5 text-[#D1871B]" />
                   <div>
                     <h3 className="font-serif font-bold text-lg">
                       Vault Metal Release Request
                     </h3>
-                    <p className="text-[11px] text-[#F2D06B]">
+                    <p className="text-[11px] font-semibold text-[#D1871B]">
                       Physical Allocation Withdrawal · Armored Delivery or Counter Release · 6-Digit Email OTP
                     </p>
                   </div>
@@ -2949,7 +2949,7 @@ export const ClientPortal: React.FC = () => {
                   type="button"
                   onClick={() => setReleaseModal(false)}
                   aria-label="Close metal release modal"
-                  className="p-1 hover:bg-white/10 rounded"
+                  className="p-1 text-[#555555] hover:bg-[#E5E7EB] rounded"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -3039,7 +3039,7 @@ export const ClientPortal: React.FC = () => {
                 {/* Step 1: Select Asset, Quantity & Release Method */}
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#0D1F3C]">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#1F2937]">
                       Step 1 · Select Stored Asset &amp; Quantity
                     </h4>
                     <span className="text-[11px] font-mono text-slate-500">
@@ -3064,23 +3064,23 @@ export const ClientPortal: React.FC = () => {
                           }}
                           className={`p-3 rounded border text-left transition-colors ${
                             active
-                              ? 'bg-[#0D1F3C] text-white border-[#0D1F3C]'
+                              ? 'bg-[#FDF6EC] text-[#1F2937] border-[#D1871B] shadow-xs'
                               : empty
-                              ? 'bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100'
-                              : 'bg-white text-[#0D1F3C] border-slate-300 hover:bg-[#FAFBFD]'
+                              ? 'bg-[#F7F7F7] text-slate-400 border-[#E5E7EB] hover:bg-[#F2F2F2]'
+                              : 'bg-white text-[#1F2937] border-[#D1D5DB] hover:bg-[#F7F7F7]'
                           }`}
                         >
                           <div className="text-xs font-bold truncate">{opt.id}</div>
                           <div
                             className={`text-sm font-mono font-bold tabular-nums mt-1 ${
-                              active ? 'text-[#F2D06B]' : empty ? 'text-slate-400' : 'text-[#0D1F3C]'
+                              active ? 'text-[#D1871B]' : empty ? 'text-slate-400' : 'text-[#1F2937]'
                             }`}
                           >
                             {opt.available.toFixed(2)} {opt.unit}
                           </div>
                           <div
                             className={`text-[10px] mt-0.5 ${
-                              active ? 'text-slate-300' : 'text-slate-500'
+                              active ? 'text-[#555555]' : 'text-[#6B7280]'
                             }`}
                           >
                             {empty ? 'No balance held' : formatMoney(opt.usdTotal)}
@@ -3114,7 +3114,7 @@ export const ClientPortal: React.FC = () => {
                             onClick={() =>
                               setReleaseQuantity(String(Number(selectedOption.available.toFixed(3))))
                             }
-                            className="text-[11px] font-bold text-[#B38818] hover:underline"
+                            className="text-[11px] font-bold text-[#D1871B] hover:underline"
                           >
                             Max: {selectedOption.available.toFixed(2)} {selectedOption.unit}
                           </button>
@@ -3131,25 +3131,25 @@ export const ClientPortal: React.FC = () => {
                         value={releaseQuantity}
                         onChange={(e) => setReleaseQuantity(e.target.value)}
                         placeholder={`e.g. 1.00 ${selectedOption.unit}`}
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm font-mono font-semibold border border-slate-300 rounded bg-white disabled:bg-slate-100 focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm font-mono font-semibold border border-slate-300 rounded bg-white disabled:bg-slate-100 focus:outline-none focus:border-[#D1871B]"
                       />
                       {qtyNum > 0 && selectedOption.available > 0 && !exceedsBalance && (
-                        <div className="mt-1.5 bg-[#FAF7EC] border border-[#C59B27]/35 rounded px-2.5 py-1.5 text-[11px] space-y-0.5">
+                        <div className="mt-1.5 bg-[#FDF6EC] border border-[#E5A93B]/50 rounded px-2.5 py-1.5 text-[11px] space-y-0.5">
                           <div className="flex items-center justify-between gap-2 text-slate-700">
                             <span>Live Market Release Value:</span>
-                            <span className="font-mono font-bold text-[#0D1F3C]">
+                            <span className="font-mono font-bold text-[#1F2937]">
                               {formatMoney(estReleaseUSD)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-2 text-slate-600">
                             <span>Remaining {selectedOption.id}:</span>
-                            <span className="font-mono font-semibold text-[#0D1F3C]">
+                            <span className="font-mono font-semibold text-[#1F2937]">
                               {Math.max(0, selectedOption.available - clampedQty).toFixed(3)} {selectedOption.unit}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-2 text-slate-600">
                             <span>Projected Cash / Portfolio Balance:</span>
-                            <span className="font-mono font-semibold text-[#0D1F3C]">
+                            <span className="font-mono font-semibold text-[#1F2937]">
                               {formatMoney(Math.max(0, cashUSD - estReleaseUSD))}
                             </span>
                           </div>
@@ -3168,7 +3168,7 @@ export const ClientPortal: React.FC = () => {
                         id="release-method-select"
                         value={releaseMethod}
                         onChange={(e) => setReleaseMethod(e.target.value as ReleaseMethodType)}
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C] focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs font-semibold border border-slate-300 rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
                       >
                         <option value="Insured Armored Delivery">
                           Insured Armored Courier Delivery (Brink&apos;s / Loomis / Malca-Amit)
@@ -3184,8 +3184,8 @@ export const ClientPortal: React.FC = () => {
                 {/* Step 2: Mandatory Destination Delivery Address Details */}
                 <div className="space-y-3.5 pt-2 border-t border-slate-200">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#B38818]" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#0D1F3C]">
+                    <MapPin className="w-4 h-4 text-[#D1871B]" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#1F2937]">
                       Step 2 · Mandatory Destination Delivery &amp; Recipient Details
                     </h4>
                   </div>
@@ -3201,7 +3201,7 @@ export const ClientPortal: React.FC = () => {
                         value={relRecipientName}
                         onChange={(e) => setRelRecipientName(e.target.value)}
                         placeholder="Matching vault account holder"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
 
@@ -3215,7 +3215,7 @@ export const ClientPortal: React.FC = () => {
                         value={relPhone}
                         onChange={(e) => setRelPhone(e.target.value)}
                         placeholder="e.g. +65 9123 4567"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
 
@@ -3229,7 +3229,7 @@ export const ClientPortal: React.FC = () => {
                         value={relStreet}
                         onChange={(e) => setRelStreet(e.target.value)}
                         placeholder="e.g. 10 Marina Boulevard, Tower 2, Suite 39-01"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
 
@@ -3243,7 +3243,7 @@ export const ClientPortal: React.FC = () => {
                         value={relCity}
                         onChange={(e) => setRelCity(e.target.value)}
                         placeholder="City"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
 
@@ -3257,7 +3257,7 @@ export const ClientPortal: React.FC = () => {
                         value={relState}
                         onChange={(e) => setRelState(e.target.value)}
                         placeholder="State or Province"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
 
@@ -3271,7 +3271,7 @@ export const ClientPortal: React.FC = () => {
                         value={relPostal}
                         onChange={(e) => setRelPostal(e.target.value)}
                         placeholder="Postal or ZIP Code"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
 
@@ -3285,7 +3285,7 @@ export const ClientPortal: React.FC = () => {
                         value={relCountry}
                         onChange={(e) => setRelCountry(e.target.value)}
                         placeholder="e.g. Singapore / United States / Switzerland"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
 
@@ -3298,7 +3298,7 @@ export const ClientPortal: React.FC = () => {
                         value={relNotes}
                         onChange={(e) => setRelNotes(e.target.value)}
                         placeholder="Optional preferred delivery window, customs broker details, or building loading-bay clearance notes"
-                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs border border-slate-300 rounded focus:outline-none focus:border-[#D1871B]"
                       />
                     </div>
                   </div>
@@ -3323,7 +3323,7 @@ export const ClientPortal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={relBusy || !canSubmitRelease}
-                  className="w-full py-3 sm:py-2.5 min-h-[44px] bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-50 text-[#0A162B] font-bold text-sm rounded transition-colors"
+                  className="w-full py-3 sm:py-2.5 min-h-[44px] bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-50 text-white font-bold text-sm rounded transition-colors"
                 >
                   {relBusy
                     ? 'Sending 6-Digit Email OTP...'
@@ -3349,7 +3349,7 @@ export const ClientPortal: React.FC = () => {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 {lightboxMedia.badge && (
-                  <span className="px-2 py-0.5 rounded bg-[#C59B27] text-[#0A162B] text-[11px] font-bold shrink-0">
+                  <span className="px-2 py-0.5 rounded bg-[#D1871B] text-white text-[11px] font-bold shrink-0">
                     {lightboxMedia.badge}
                   </span>
                 )}
@@ -3369,7 +3369,7 @@ export const ClientPortal: React.FC = () => {
               </button>
               <button
                 onClick={() => triggerDownload(lightboxMedia.file_url, `${lightboxMedia.title}.jpg`)}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#C59B27] text-[#0A162B] rounded text-xs font-bold"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#D1871B] hover:bg-[#B87312] text-white rounded text-xs font-bold"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download</span>
@@ -3404,9 +3404,9 @@ export const ClientPortal: React.FC = () => {
       {previewDoc && (
         <div className="fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-3 sm:p-4">
           <div className="bg-white border border-slate-200 rounded-md w-[94vw] max-w-4xl h-[88vh] sm:h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="bg-[#0D1F3C] text-white px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 shrink-0">
+            <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] text-[#1F2937] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 shrink-0">
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold text-[#F2D06B]">
+                <p className="text-[11px] font-bold text-[#D1871B]">
                   {docBadgeLabel(previewDoc.category)}
                 </p>
                 <h3 className="text-sm font-bold truncate">{previewDoc.title}</h3>
@@ -3416,7 +3416,7 @@ export const ClientPortal: React.FC = () => {
                   href={previewDoc.file_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-white hover:bg-[#F2F2F2] border border-[#D1D5DB] text-[#1F2937] rounded text-xs font-semibold"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Open in Tab</span>
@@ -3426,7 +3426,7 @@ export const ClientPortal: React.FC = () => {
                   onClick={() =>
                     triggerDownload(previewDoc.file_url, previewDoc.file_name || previewDoc.title)
                   }
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#C59B27] text-[#0A162B] rounded text-xs font-bold"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#D1871B] hover:bg-[#B87312] text-white rounded text-xs font-bold"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -3434,14 +3434,14 @@ export const ClientPortal: React.FC = () => {
                 <button
                   onClick={() => setPreviewDoc(null)}
                   aria-label="Close document preview"
-                  className="p-1.5 hover:bg-white/10 rounded"
+                  className="p-1.5 text-[#555555] hover:bg-[#E5E7EB] rounded"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 bg-slate-100 overflow-hidden">
+            <div className="flex-1 bg-[#F7F7F7] overflow-hidden">
               {previewDoc.file_type?.includes('pdf') ||
               previewDoc.file_url.toLowerCase().includes('.pdf') ? (
                 <iframe
@@ -3451,10 +3451,10 @@ export const ClientPortal: React.FC = () => {
                 />
               ) : (
                 <div className="h-full flex flex-col items-center justify-center p-6 sm:p-8 text-center space-y-4">
-                  <FileText className="w-12 h-12 text-[#0D1F3C]" />
+                  <FileText className="w-12 h-12 text-[#D1871B]" />
                   <div>
-                    <h4 className="text-base font-bold text-[#0D1F3C] break-words">{previewDoc.title}</h4>
-                    <p className="text-xs text-slate-600 mt-1 break-all">
+                    <h4 className="text-base font-bold text-[#1F2937] break-words">{previewDoc.title}</h4>
+                    <p className="text-xs text-[#6B7280] mt-1 break-all">
                       {previewDoc.file_name || 'Custody Document'} · Ready to open or download
                     </p>
                   </div>
@@ -3463,7 +3463,7 @@ export const ClientPortal: React.FC = () => {
                       href={previewDoc.file_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-[#0D1F3C] text-white text-xs font-semibold rounded inline-flex items-center justify-center gap-1.5"
+                      className="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-white hover:bg-[#FDF6EC] border border-[#D1871B] text-[#D1871B] text-xs font-bold rounded inline-flex items-center justify-center gap-1.5"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Open Document</span>
@@ -3472,7 +3472,7 @@ export const ClientPortal: React.FC = () => {
                       onClick={() =>
                         triggerDownload(previewDoc.file_url, previewDoc.file_name || previewDoc.title)
                       }
-                      className="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-[#C59B27] text-[#0A162B] text-xs font-bold rounded inline-flex items-center justify-center gap-1.5"
+                      className="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-[#D1871B] hover:bg-[#B87312] text-white text-xs font-bold rounded inline-flex items-center justify-center gap-1.5"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download File</span>

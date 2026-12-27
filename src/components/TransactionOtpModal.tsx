@@ -98,14 +98,14 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-slate-900/75 flex items-center justify-center p-3 sm:p-4 no-print">
-      <div className="bg-white border border-slate-200 rounded-md w-[94vw] max-w-lg overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
-        <div className="bg-[#0A162B] px-5 sm:px-6 py-4 text-white flex items-start justify-between gap-3 sticky top-0 z-10">
+    <div className="fixed inset-0 z-[60] bg-black/55 flex items-center justify-center p-3 sm:p-4 no-print">
+      <div className="bg-white border border-[#E5E7EB] rounded-md w-[94vw] max-w-lg overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-5 sm:px-6 py-4 text-[#1F2937] flex items-start justify-between gap-3 sticky top-0 z-10">
           <div className="space-y-2 min-w-0">
-            <BullionStarLogo variant="dark" size="sm" />
+            <BullionStarLogo variant="light" size="sm" />
             <div className="flex items-center gap-2 pt-0.5">
-              <ShieldCheck className="w-4 h-4 text-[#F2D06B] shrink-0" />
-              <h3 className="font-serif text-base sm:text-lg font-bold leading-snug">
+              <ShieldCheck className="w-4 h-4 text-[#D1871B] shrink-0" />
+              <h3 className="font-serif text-base sm:text-lg font-bold leading-snug text-[#1F2937]">
                 {confirmedTx
                   ? confirmedTx.tx_type === 'Physical Metal Release'
                     ? 'Physical Precious Metal Release Initiated'
@@ -118,7 +118,7 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close transaction verification modal"
-            className="p-1.5 hover:bg-white/10 rounded shrink-0"
+            className="p-1.5 text-[#6B7280] hover:text-[#1F2937] hover:bg-[#E5E7EB] rounded shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -134,8 +134,8 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
 
           return (
             <div className="p-4 sm:p-6 space-y-5">
-              <div className="bg-amber-50 border border-amber-200 rounded-md p-4 flex items-start gap-3">
-                <Clock className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+              <div className="bg-[#FDF6EC] border border-[#E5A93B]/60 rounded-md p-4 flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#D1871B] shrink-0 mt-0.5" />
                 <div className="text-xs text-amber-900 space-y-1.5 min-w-0">
                   <p className="text-sm font-bold text-amber-950">
                     {isPhysicalRelease
@@ -162,31 +162,31 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
               <div className="bg-[#F8FAFC] border border-slate-200 rounded p-4 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                   <span className="text-slate-500">{t('portal.txColStatus')}</span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-amber-100 border border-amber-300 text-amber-900 font-bold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#FDF6EC] border border-[#E5A93B]/70 text-[#B87312] font-bold">
                     <Clock className="w-3 h-3" />
                     <span>{t('status.Pending')}</span>
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-slate-500 shrink-0">Reference ID</span>
-                  <span className="font-mono font-bold text-[#0D1F3C] text-[11px] break-all text-right">
+                  <span className="font-mono font-bold text-[#1F2937] text-[11px] break-all text-right">
                     {confirmedTx.id}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-slate-500 shrink-0">Transaction Type</span>
-                  <span className="font-bold text-[#0D1F3C] text-right">{confirmedTx.tx_type}</span>
+                  <span className="font-bold text-[#1F2937] text-right">{confirmedTx.tx_type}</span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-slate-500 shrink-0">Asset / Order</span>
-                  <span className="font-semibold text-[#0D1F3C] text-right break-words min-w-0">
+                  <span className="font-semibold text-[#1F2937] text-right break-words min-w-0">
                     {confirmedTx.asset_summary || draft.asset_summary}
                   </span>
                 </div>
                 {confirmedTx.amount_usd > 0 && (
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-slate-500">Estimated Value</span>
-                    <span className="font-mono font-bold text-[#0D1F3C] tabular-nums">
+                    <span className="font-mono font-bold text-[#1F2937] tabular-nums">
                       {formatMoney(confirmedTx.amount_usd)}
                     </span>
                   </div>
@@ -202,11 +202,11 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
 
                 {isPhysicalRelease && (
                   <div className="pt-2.5 mt-2 border-t border-slate-200 space-y-1.5">
-                    <div className="font-bold text-[#0D1F3C]">
+                    <div className="font-bold text-[#1F2937]">
                       Destination Delivery / Recipient Summary
                     </div>
                     <div className="text-slate-700 leading-relaxed">
-                      <div className="font-semibold text-[#0D1F3C]">
+                      <div className="font-semibold text-[#1F2937]">
                         {details.recipient_name} · {details.phone}
                       </div>
                       <div>{details.street_address}</div>
@@ -234,16 +234,16 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
                       onClose();
                       onViewTransactions();
                     }}
-                    className="w-full sm:w-auto px-4 py-2.5 min-h-[44px] bg-[#0D1F3C] hover:bg-[#193561] text-white text-xs font-bold rounded inline-flex items-center justify-center gap-1.5"
+                    className="w-full sm:w-auto px-4 py-2.5 min-h-[44px] bg-white hover:bg-[#FDF6EC] border-[1.5px] border-[#D1871B] text-[#D1871B] text-xs font-bold rounded inline-flex items-center justify-center gap-1.5"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#F2D06B]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#D1871B]" />
                     <span>View in Transactions Tab</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] bg-[#C59B27] hover:bg-[#B38818] text-[#0A162B] text-xs font-bold rounded"
+                  className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] bg-[#D1871B] hover:bg-[#B87312] text-white text-xs font-bold rounded"
                 >
                   {t('common.done')}
                 </button>
@@ -255,16 +255,16 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
             <div className="bg-[#F8FAFC] border border-slate-200 rounded p-4 space-y-2 text-xs">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-slate-500 shrink-0">Operation</span>
-                <span className="font-bold text-[#0D1F3C] text-right">{draft.tx_type}</span>
+                <span className="font-bold text-[#1F2937] text-right">{draft.tx_type}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-slate-500 shrink-0">Details</span>
-                <span className="font-semibold text-[#0D1F3C] text-right break-words min-w-0">{draft.asset_summary}</span>
+                <span className="font-semibold text-[#1F2937] text-right break-words min-w-0">{draft.asset_summary}</span>
               </div>
               {draft.amount_usd > 0 && (
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-slate-500 shrink-0">Amount (USD Eq.)</span>
-                  <span className="font-mono font-bold text-[#0D1F3C] tabular-nums">
+                  <span className="font-mono font-bold text-[#1F2937] tabular-nums">
                     {formatMoney(draft.amount_usd)}
                   </span>
                 </div>
@@ -278,12 +278,12 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
             </div>
 
             <div className="bg-white border border-slate-200 rounded p-3.5 flex items-start gap-3">
-              <MailCheck className="w-5 h-5 text-[#B38818] shrink-0 mt-0.5" />
+              <MailCheck className="w-5 h-5 text-[#D1871B] shrink-0 mt-0.5" />
               <div className="text-xs text-slate-700 leading-relaxed min-w-0">
-                <p className="font-bold text-[#0D1F3C]">Mandatory 6-Digit Email One-Time Passcode</p>
+                <p className="font-bold text-[#1F2937]">Mandatory 6-Digit Email One-Time Passcode</p>
                 <p className="mt-0.5">
                   Enter the 6-digit security code sent to{' '}
-                  <strong className="text-[#0D1F3C] break-all">{client.email}</strong>.
+                  <strong className="text-[#1F2937] break-all">{client.email}</strong>.
                 </p>
               </div>
             </div>
@@ -306,7 +306,7 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
                 placeholder="000000"
-                className="w-full px-4 py-3 text-center text-xl font-mono font-bold tracking-[0.45em] border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                className="w-full px-4 py-3 text-center text-xl font-mono font-bold tracking-[0.45em] border border-[#D1D5DB] rounded focus:outline-none focus:border-[#D1871B]"
               />
             </div>
 
@@ -327,7 +327,7 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
             <button
               type="submit"
               disabled={submitting || otpCode.length !== 6}
-              className="w-full py-2.5 bg-[#C59B27] hover:bg-[#B38818] disabled:opacity-60 text-[#0A162B] font-bold text-sm rounded transition-colors flex items-center justify-center gap-2"
+              className="w-full py-2.5 bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-60 text-white font-bold text-sm rounded transition-colors flex items-center justify-center gap-2"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>
@@ -339,7 +339,7 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="text-slate-600 hover:text-[#0D1F3C] font-medium"
+                className="text-slate-600 hover:text-[#1F2937] font-medium"
               >
                 {t('portal.cancelRequest')}
               </button>
@@ -348,7 +348,7 @@ export const TransactionOtpModal: React.FC<TransactionOtpModalProps> = ({
                 type="button"
                 onClick={handleResend}
                 disabled={resendCooldown > 0 || resending}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#0D1F3C] hover:text-[#B38818] disabled:text-slate-400 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#1F2937] hover:text-[#D1871B] disabled:text-slate-400 disabled:cursor-not-allowed"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
                 <span>

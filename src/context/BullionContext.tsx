@@ -20,6 +20,7 @@ import {
 import { isValidLanguageCode, translate, TranslationKey } from '../data/translations';
 import {
   AppView,
+  InfoPageSlug,
   CartItem,
   ClientRow,
   CurrencyCode,
@@ -82,6 +83,8 @@ export interface PendingVaultTransactionDraft {
 interface BullionContextType {
   view: AppView;
   setView: (v: AppView) => void;
+  activeInfoPage: InfoPageSlug;
+  openInfoPage: (slug: InfoPageSlug) => void;
   scrollToContact: () => void;
   openHiddenAdmin: () => void;
   exitHiddenAdmin: () => void;
@@ -214,6 +217,7 @@ interface BullionContextType {
   ) => Promise<{ ok: boolean; error?: string }>;
 
   toasts: ToastMessage[];
+  pushToast: (title: string, body: string, variant?: ToastMessage['variant']) => void;
   dismissToast: (id: string) => void;
 }
 
@@ -315,6 +319,7 @@ export const BullionProvider: React.FC<{ children: React.ReactNode }> = ({ child
   })();
 
   const [view, setView] = useState<AppView>('home');
+  const [activeInfoPage, setActiveInfoPage] = useState<InfoPageSlug>('about-us');
   const [catalogFilter, setCatalogFilter] = useState<MetalType | 'All'>('All');
   const [language, setLanguage] = useState<LanguageCode>(() => {
     try {
@@ -435,6 +440,12 @@ export const BullionProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const exitHiddenAdmin = () => {
     setView('home');
+  };
+
+  const openInfoPage = (slug: InfoPageSlug) => {
+    setActiveInfoPage(slug);
+    setView('info');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollToContact = () => {
@@ -2512,6 +2523,8 @@ export const BullionProvider: React.FC<{ children: React.ReactNode }> = ({ child
       value={{
         view,
         setView,
+        activeInfoPage,
+        openInfoPage,
         scrollToContact,
         openHiddenAdmin,
         exitHiddenAdmin,
@@ -2599,6 +2612,7 @@ export const BullionProvider: React.FC<{ children: React.ReactNode }> = ({ child
         adminUploadClientMedia,
         adminDeleteClientMedia,
         toasts,
+        pushToast,
         dismissToast,
       }}
     >

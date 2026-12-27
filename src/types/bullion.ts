@@ -2,7 +2,30 @@ export type CurrencyCode = 'SGD' | 'USD' | 'EUR' | 'AUD' | 'GBP' | 'CHF';
 export type StockLocation = 'Singapore' | 'New Zealand' | 'United States';
 export type LanguageCode = 'EN' | 'ZH' | 'DE' | 'FR' | 'ES' | 'JA' | 'AR' | 'MS';
 export type MetalType = 'Gold' | 'Silver' | 'Platinum' | 'Palladium' | 'Diamond';
-export type AppView = 'home' | 'catalog' | 'charts' | 'vaults' | 'account' | 'admin';
+export type AppView = 'home' | 'catalog' | 'charts' | 'vaults' | 'account' | 'admin' | 'info';
+export type InfoPageSlug =
+  | 'about-us'
+  | 'milestones'
+  | 'faces'
+  | 'ebooklet'
+  | 'testimonials'
+  | 'in-the-news'
+  | 'media-kit'
+  | 'board-of-directors'
+  | 'investor-relations'
+  | 'careers'
+  | 'privacy-policy'
+  | 'affiliate'
+  | 'buy-gold-silver'
+  | 'cash-bullion-account'
+  | 'vault-storage'
+  | 'sell-gold-silver'
+  | 'us-shipping'
+  | 'precious-metals-ira'
+  | 'autoinvest'
+  | 'bullion-savings-program'
+  | 'buy-gold-bitcoin'
+  | 'us-sales-tax';
 
 export interface SpotPricesUSD {
   Gold: number;

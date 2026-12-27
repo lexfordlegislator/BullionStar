@@ -18,9 +18,9 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
 
   if (failed) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#0D1F3C] to-[#1D3557] flex flex-col items-center justify-center p-4 text-center">
-        <Shield className="w-8 h-8 text-[#C59B27] mb-2" />
-        <span className="text-xs font-medium text-white/90">{fallbackLabel || alt}</span>
+      <div className="w-full h-full bg-gradient-to-br from-[#F7F7F7] to-[#FDF6EC] flex flex-col items-center justify-center p-4 text-center border border-[#E5E7EB]">
+        <Shield className="w-8 h-8 text-[#D1871B] mb-2" />
+        <span className="text-xs font-medium text-[#1F2937]">{fallbackLabel || alt}</span>
       </div>
     );
   }

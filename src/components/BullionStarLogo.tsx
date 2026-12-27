@@ -1,7 +1,7 @@
 import React, { useId } from 'react';
 
 export interface BullionStarLogoProps {
-  /** 'dark' renders white wordmark for dark navy headers; 'light' renders deep obsidian wordmark for light backgrounds */
+  /** 'dark' renders white wordmark for dark/amber backgrounds; 'light' renders deep charcoal #1F2937 wordmark for white headers */
   variant?: 'dark' | 'light';
   /** Controls emblem and typography proportions */
   size?: 'sm' | 'md' | 'lg';
@@ -72,24 +72,25 @@ export const BullionStarEmblem: React.FC<{ className?: string }> = ({ className 
       </defs>
 
       <g mask={`url(#${maskId})`}>
-        {/* Deep burnished bronze lower-right half */}
-        <rect width="64" height="64" fill="#9A6B26" />
-        {/* Bright bullion gold upper-left diagonal half */}
-        <polygon points="0,0 56,0 8,58 0,58" fill="#D4AF37" />
+        {/* Deep warm amber-bronze lower-right half */}
+        <rect width="64" height="64" fill="#B87312" />
+        {/* Primary warm bullion amber-gold upper-left diagonal half */}
+        <polygon points="0,0 56,0 8,58 0,58" fill="#D1871B" />
       </g>
     </svg>
   );
 };
 
 export const BullionStarLogo: React.FC<BullionStarLogoProps> = ({
-  variant = 'dark',
+  variant = 'light',
   size = 'md',
   showSubcaption = true,
   iconOnly = false,
   className = '',
 }) => {
   const s = SIZE_MAP[size];
-  const wordmarkColor = variant === 'dark' ? 'text-white' : 'text-[#0A162B]';
+  const wordmarkColor = variant === 'dark' ? 'text-white' : 'text-[#1F2937]';
+  const subcaptionColor = variant === 'dark' ? 'text-[#E5A93B]' : 'text-[#D1871B]';
 
   return (
     <div
@@ -106,7 +107,7 @@ export const BullionStarLogo: React.FC<BullionStarLogoProps> = ({
           </span>
           {showSubcaption && (
             <span
-              className={`font-sans font-semibold uppercase whitespace-nowrap leading-none mt-1.5 text-[#D4AF37] ${s.subcaption}`}
+              className={`font-sans font-semibold uppercase whitespace-nowrap leading-none mt-1.5 ${subcaptionColor} ${s.subcaption}`}
             >
               GOLD • SILVER • DIAMONDS • VAULT
             </span>

@@ -17,21 +17,24 @@ import { Footer } from './components/Footer';
 import { ToastStack } from './components/ToastStack';
 import { AuthModal } from './components/AuthModal';
 import { ContactSection } from './components/ContactSection';
+import { InfoPageView } from './components/InfoPageView';
 
 const BullionStarShell: React.FC = () => {
   const { view } = useBullion();
   const [selectedMetalChart, setSelectedMetalChart] = useState<'Gold' | 'Silver' | 'Platinum' | 'Palladium'>('Gold');
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F4F6F9] text-slate-900">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-white text-[#222222]">
       <Header onSelectMetalChart={setSelectedMetalChart} />
 
-      <main className="flex-1 w-full max-w-full">
+      <main className="flex-1 w-full max-w-full bg-white">
         {view === 'home' && (
           <>
-            <HeroCarousel />
+            <HeroCarousel
+              selectedMetal={selectedMetalChart}
+              onSelectMetal={setSelectedMetalChart}
+            />
             <ProductCatalog mode="homepage" />
-            <SpotCharts selectedMetal={selectedMetalChart} onSelectMetal={setSelectedMetalChart} />
             <ShowroomAndNews />
             <ContactSection />
           </>
@@ -40,7 +43,7 @@ const BullionStarShell: React.FC = () => {
         {view === 'catalog' && <ProductCatalog mode="full" />}
 
         {view === 'charts' && (
-          <div className="pb-10">
+          <div className="pb-10 bg-white">
             <SpotCharts selectedMetal={selectedMetalChart} onSelectMetal={setSelectedMetalChart} />
             <ShowroomAndNews />
           </div>
@@ -51,6 +54,8 @@ const BullionStarShell: React.FC = () => {
         {view === 'account' && <ClientPortal />}
 
         {view === 'admin' && <AdminPanel />}
+
+        {view === 'info' && <InfoPageView />}
       </main>
 
       <Footer />

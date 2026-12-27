@@ -17,12 +17,6 @@ const UNIT_MULTIPLIER: Record<WeightUnit, number> = {
   kg: 32.1507466,
 };
 
-const UNIT_LABEL: Record<WeightUnit, string> = {
-  oz: 'Troy Oz',
-  g: 'Gram',
-  kg: 'Kilogram',
-};
-
 export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectMetal }) => {
   const {
     spotPricesUSD,
@@ -80,12 +74,12 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
 
   return (
     <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
-      <div className="bg-white border border-slate-200 rounded-md overflow-hidden">
+      <div className="bg-white border border-[#E5E7EB] rounded overflow-hidden">
         {/* Top Bar */}
-        <div className="px-4 sm:px-5 py-4 bg-[#0D1F3C] text-white flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="px-4 sm:px-5 py-4 bg-[#F7F7F7] border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold">{t('charts.title')}</h2>
-            <p className="text-xs text-slate-300 mt-0.5">
+            <h2 className="text-lg sm:text-xl font-bold text-[#1F2937]">{t('charts.title')}</h2>
+            <p className="text-xs text-[#6B7280] mt-0.5">
               {t('charts.subtitle', { currency, unit: unitLabel(unit) })}
             </p>
           </div>
@@ -93,21 +87,24 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLiveTickerActive(!liveTickerActive)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
                 liveTickerActive
-                  ? 'bg-[#193561] border-[#C59B27]/60 text-[#F2D06B]'
-                  : 'bg-[#0A162B] border-slate-700 text-slate-400'
+                  ? 'bg-[#FDF6EC] border-[#D1871B] text-[#D1871B]'
+                  : 'bg-white border-[#D1D5DB] text-[#6B7280]'
               }`}
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${liveTickerActive ? 'animate-spin' : ''}`} style={{ animationDuration: '5s' }} />
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${liveTickerActive ? 'animate-spin' : ''}`}
+                style={{ animationDuration: '5s' }}
+              />
               <span>{liveTickerActive ? t('charts.liveActive') : t('charts.feedPaused')}</span>
             </button>
           </div>
         </div>
 
         {/* Metal Selector + KPI Strip */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200">
-          <div className="lg:col-span-5 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-px bg-slate-200 border-b lg:border-b-0 lg:border-r border-slate-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#E5E7EB]">
+          <div className="lg:col-span-5 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-px bg-[#E5E7EB] border-b lg:border-b-0 lg:border-r border-[#E5E7EB]">
             {(['Gold', 'Silver', 'Platinum', 'Palladium'] as const).map((m) => {
               const active = selectedMetal === m;
               const chg = spotChangesPct[m];
@@ -118,12 +115,12 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
                     onSelectMetal(m);
                     setHoverIdx(null);
                   }}
-                  className={`px-3.5 py-3 text-start transition-colors min-w-0 ${
-                    active ? 'bg-[#F8FAFC] border-b-2 border-[#C59B27]' : 'bg-white hover:bg-slate-50'
+                  className={`px-3.5 py-3 text-start transition-colors min-w-0 border-b-2 ${
+                    active ? 'bg-[#FDF6EC] border-[#D1871B]' : 'bg-white border-transparent hover:bg-[#F7F7F7]'
                   }`}
                 >
-                  <div className="text-xs font-semibold text-[#0D1F3C] truncate">{t(`metal.${m}`)}</div>
-                  <div className="text-xs font-mono font-bold text-slate-800 tabular-nums mt-0.5 truncate">
+                  <div className="text-xs font-bold text-[#1F2937] truncate">{t(`metal.${m}`)}</div>
+                  <div className="text-xs font-mono font-bold text-[#D1871B] tabular-nums mt-0.5 truncate">
                     {sym}
                     {(convertFromUSD(spotPricesUSD[m]) * UNIT_MULTIPLIER[unit]).toLocaleString('en-US', {
                       minimumFractionDigits: 2,
@@ -144,14 +141,14 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
           </div>
 
           {/* Controls: Timeframe & Unit */}
-          <div className="lg:col-span-7 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 bg-[#F8FAFC]">
-            <div className="flex flex-wrap items-center gap-1 bg-white p-1 border border-slate-200 rounded">
+          <div className="lg:col-span-7 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 bg-[#F7F7F7]">
+            <div className="flex flex-wrap items-center gap-1 bg-white p-1 border border-[#E5E7EB] rounded">
               {(['1D', '1W', '1M', '1Y', '5Y'] as Timeframe[]).map((tf) => (
                 <button
                   key={tf}
                   onClick={() => setTimeframe(tf)}
-                  className={`px-2.5 py-1.5 sm:py-1 text-xs font-semibold rounded-sm transition-colors ${
-                    timeframe === tf ? 'bg-[#0D1F3C] text-white' : 'text-slate-600 hover:bg-slate-100'
+                  className={`px-2.5 py-1.5 sm:py-1 text-xs font-bold rounded-sm transition-colors ${
+                    timeframe === tf ? 'bg-[#D1871B] text-white' : 'bg-[#F3F4F6] text-[#555555] hover:text-[#1F2937]'
                   }`}
                 >
                   {tf}
@@ -159,13 +156,13 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 bg-white p-1 border border-slate-200 rounded">
+            <div className="flex flex-wrap items-center gap-1 bg-white p-1 border border-[#E5E7EB] rounded">
               {(['oz', 'g', 'kg'] as WeightUnit[]).map((u) => (
                 <button
                   key={u}
                   onClick={() => setUnit(u)}
-                  className={`px-2.5 py-1.5 sm:py-1 text-xs font-semibold rounded-sm transition-colors ${
-                    unit === u ? 'bg-[#C59B27] text-[#0A162B]' : 'text-slate-600 hover:bg-slate-100'
+                  className={`px-2.5 py-1.5 sm:py-1 text-xs font-bold rounded-sm transition-colors ${
+                    unit === u ? 'bg-[#1F2937] text-white' : 'text-[#555555] hover:bg-[#F2F2F2]'
                   }`}
                 >
                   {unitLabel(u)}
@@ -179,14 +176,14 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
         <div className="p-4 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-3 sm:gap-4 mb-4">
             <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-              <span className="text-2xl sm:text-3xl font-mono font-bold text-[#0D1F3C] tabular-nums">
+              <span className="text-2xl sm:text-3xl font-mono font-bold text-[#1F2937] tabular-nums">
                 {sym}
                 {(hoveredPoint ? hoveredPoint.value : currentVal).toLocaleString('en-US', {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}
               </span>
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-[#6B7280]">
                 {hoveredPoint
                   ? hoveredPoint.label
                   : t('charts.currentSpot', { metal: t(`metal.${selectedMetal}`), unit: unitLabel(unit) })}
@@ -202,24 +199,24 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-mono tabular-nums text-slate-600">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-mono tabular-nums text-[#555555]">
               <div>
-                <span className="text-slate-400 me-1.5">{t('charts.periodHigh')}</span>
-                <strong className="text-slate-900">
+                <span className="text-[#6B7280] me-1.5">{t('charts.periodHigh')}</span>
+                <strong className="text-[#1F2937]">
                   {sym}
                   {maxVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </strong>
               </div>
               <div>
-                <span className="text-slate-400 me-1.5">{t('charts.periodLow')}</span>
-                <strong className="text-slate-900">
+                <span className="text-[#6B7280] me-1.5">{t('charts.periodLow')}</span>
+                <strong className="text-[#1F2937]">
                   {sym}
                   {minVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </strong>
               </div>
               <div className="hidden sm:block">
-                <span className="text-slate-400 me-1.5">{t('charts.bidAsk')}</span>
-                <strong className="text-slate-900">
+                <span className="text-[#6B7280] me-1.5">{t('charts.bidAsk')}</span>
+                <strong className="text-[#1F2937]">
                   {sym}
                   {(currentVal * 0.9985).toFixed(2)} / {sym}
                   {(currentVal * 1.0015).toFixed(2)}
@@ -229,7 +226,7 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
           </div>
 
           {/* Responsive SVG Chart */}
-          <div className="relative w-full h-[210px] sm:h-[250px] bg-[#FAFBFD] border border-slate-200 rounded p-2">
+          <div className="relative w-full h-[210px] sm:h-[250px] bg-white border border-[#E5E7EB] rounded p-2">
             <svg
               viewBox={`0 0 ${width} ${height}`}
               preserveAspectRatio="none"
@@ -238,12 +235,11 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
             >
               <defs>
                 <linearGradient id="spotGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#C59B27" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#C59B27" stopOpacity="0.02" />
+                  <stop offset="0%" stopColor="#D1871B" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#D1871B" stopOpacity="0.02" />
                 </linearGradient>
               </defs>
 
-              {/* Horizontal Grid Lines */}
               {[0.2, 0.4, 0.6, 0.8].map((ratio) => {
                 const y = padY + ratio * (height - padY * 2);
                 return (
@@ -253,14 +249,14 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
                     y1={y}
                     x2={width - padX}
                     y2={y}
-                    stroke="#E2E8F0"
+                    stroke="#E5E7EB"
                     strokeDasharray="3 3"
                   />
                 );
               })}
 
               <path d={areaPath} fill="url(#spotGrad)" />
-              <path d={linePath} fill="none" stroke="#0D1F3C" strokeWidth="2.5" strokeLinejoin="round" />
+              <path d={linePath} fill="none" stroke="#D1871B" strokeWidth="2.5" strokeLinejoin="round" />
 
               {hoveredPoint && (
                 <>
@@ -269,15 +265,14 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
                     y1={padY}
                     x2={hoveredPoint.x}
                     y2={height - padY}
-                    stroke="#C59B27"
+                    stroke="#C67D15"
                     strokeWidth="1.5"
                     strokeDasharray="4 2"
                   />
-                  <circle cx={hoveredPoint.x} cy={hoveredPoint.y} r="5" fill="#C59B27" stroke="#0D1F3C" strokeWidth="2" />
+                  <circle cx={hoveredPoint.x} cy={hoveredPoint.y} r="5" fill="#D1871B" stroke="#FFFFFF" strokeWidth="2" />
                 </>
               )}
 
-              {/* Invisible hover hit strips */}
               {coords.map((pt, i) => {
                 const colWidth = (width - padX * 2) / coords.length;
                 return (
@@ -296,7 +291,7 @@ export const SpotCharts: React.FC<SpotChartsProps> = ({ selectedMetal, onSelectM
             </svg>
           </div>
 
-          <div className="flex items-center justify-between gap-2 mt-2 px-1 text-[10px] sm:text-[11px] font-mono text-slate-400 overflow-hidden">
+          <div className="flex items-center justify-between gap-2 mt-2 px-1 text-[10px] sm:text-[11px] font-mono text-[#6B7280] overflow-hidden">
             {series
               .filter((_, idx) => idx % 2 === 0 || idx === series.length - 1)
               .map((pt, filteredIdx, arr) => {

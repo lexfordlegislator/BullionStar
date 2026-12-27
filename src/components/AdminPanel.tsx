@@ -428,15 +428,15 @@ export const AdminPanel: React.FC = () => {
   if (!adminAuthenticated) {
     return (
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-md overflow-hidden shadow-sm">
-          <div className="bg-[#0A162B] px-5 sm:px-6 py-5 text-white space-y-3">
-            <BullionStarLogo variant="dark" size="sm" />
-            <div className="pt-1 border-t border-white/10">
-              <div className="flex items-center gap-2 text-xs text-[#F2D06B] font-semibold mb-1">
+        <div className="max-w-md mx-auto bg-white border border-[#E5E7EB] rounded-md overflow-hidden shadow-md">
+          <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-5 sm:px-6 py-5 text-[#1F2937] space-y-3">
+            <BullionStarLogo variant="light" size="sm" />
+            <div className="pt-2 border-t border-[#E5E7EB]">
+              <div className="flex items-center gap-2 text-xs text-[#D1871B] font-bold mb-1">
                 <Shield className="w-4 h-4" />
                 <span>Vault &amp; Custody Operations Gate</span>
               </div>
-              <h1 className="font-serif text-xl sm:text-2xl font-bold">Staff &amp; Vault Operations Login</h1>
+              <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#1F2937]">Staff &amp; Vault Operations Login</h1>
             </div>
           </div>
 
@@ -453,12 +453,12 @@ export const AdminPanel: React.FC = () => {
             }}
             className="p-5 sm:p-6 space-y-4"
           >
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-[#555555] leading-relaxed">
               Authorized custody personnel only. Enter the operations passcode to manage registered client balances and vault files in the Supabase <span className="font-mono">clients</span> table.
             </p>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-[#1F2937] mb-1">
                 Operations Passcode
               </label>
               <input
@@ -468,7 +468,7 @@ export const AdminPanel: React.FC = () => {
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 placeholder="Enter passcode"
-                className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm font-mono border border-slate-300 rounded focus:outline-none focus:border-[#0D1F3C]"
+                className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm font-mono border border-[#D1D5DB] rounded focus:outline-none focus:border-[#D1871B]"
               />
             </div>
 
@@ -489,9 +489,9 @@ export const AdminPanel: React.FC = () => {
             <button
               type="submit"
               disabled={authBusy}
-              className="w-full py-3 sm:py-2.5 min-h-[44px] bg-[#0D1F3C] hover:bg-[#193561] disabled:opacity-60 text-white font-bold text-sm rounded transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 sm:py-2.5 min-h-[44px] bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-60 text-white font-bold text-sm rounded transition-colors flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4 text-[#F2D06B]" />
+              <Lock className="w-4 h-4" />
               <span>{authBusy ? 'Loading clients...' : 'Unlock Staff & Vault Operations'}</span>
             </button>
 
@@ -499,7 +499,7 @@ export const AdminPanel: React.FC = () => {
               <button
                 type="button"
                 onClick={exitHiddenAdmin}
-                className="py-1.5 text-xs font-medium text-slate-500 hover:text-[#0D1F3C] flex items-center gap-1"
+                className="py-1.5 text-xs font-medium text-slate-500 hover:text-[#1F2937] flex items-center gap-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Storefront</span>
@@ -511,7 +511,7 @@ export const AdminPanel: React.FC = () => {
                   setAuthError('');
                   setAuthNotice('Custom passcode cleared. Enter the default operations passcode.');
                 }}
-                className="py-1.5 text-xs font-medium text-[#B38818] hover:underline"
+                className="py-1.5 text-xs font-medium text-[#D1871B] hover:underline"
               >
                 Reset custom passcode
               </button>
@@ -525,16 +525,16 @@ export const AdminPanel: React.FC = () => {
   return (
     <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header Banner */}
-      <div className="bg-[#0A162B] text-white rounded-md p-4 sm:p-6 border border-[#1D3A68] flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white text-[#1F2937] rounded-md p-4 sm:p-6 border border-[#E5E7EB] border-t-4 border-t-[#D1871B] flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-2.5 min-w-0">
-          <BullionStarLogo variant="dark" size="sm" />
+          <BullionStarLogo variant="light" size="sm" />
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#F2D06B] mb-1">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#D1871B] mb-1">
               <Shield className="w-4 h-4 shrink-0" />
               <span>Staff &amp; Vault Operations · Supabase clients Table</span>
             </div>
-            <h1 className="font-serif text-xl sm:text-2xl font-bold">Client Balances, Photos &amp; Custody Allocation</h1>
-            <p className="text-xs text-slate-300 mt-1">
+            <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#1F2937]">Client Balances, Photos &amp; Custody Allocation</h1>
+            <p className="text-xs text-[#6B7280] mt-1">
               Edit Cash ($), Gold (kg), Silver (kg), Diamond Carats, Diamond Value ($), and upload client intake photos or signed documents.
             </p>
           </div>
@@ -546,10 +546,10 @@ export const AdminPanel: React.FC = () => {
               void Promise.all([fetchAdminClients(), fetchAdminTransactions()]);
             }}
             disabled={adminLoading || adminTxLoading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#13294B] hover:bg-[#1E3D6E] border border-white/15 rounded text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F7F7] hover:bg-[#F2F2F2] border border-[#E5E7EB] text-[#1F2937] rounded text-xs font-bold"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${adminLoading || adminTxLoading ? 'animate-spin' : ''}`}
+              className={`w-3.5 h-3.5 text-[#D1871B] ${adminLoading || adminTxLoading ? 'animate-spin' : ''}`}
             />
             <span>Refresh All</span>
           </button>
@@ -559,9 +559,9 @@ export const AdminPanel: React.FC = () => {
               setPasscodeErr('');
               setPasscodeMsg('');
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#13294B] hover:bg-[#1E3D6E] border border-white/15 rounded text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#FDF6EC] border border-[#D1871B] text-[#D1871B] rounded text-xs font-bold"
           >
-            <KeyRound className="w-3.5 h-3.5 text-[#F2D06B]" />
+            <KeyRound className="w-3.5 h-3.5" />
             <span>Change Passcode</span>
           </button>
           <button
@@ -569,7 +569,7 @@ export const AdminPanel: React.FC = () => {
               adminLogout();
               exitHiddenAdmin();
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-transparent hover:bg-white/10 border border-white/20 rounded text-xs font-medium text-slate-200"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-rose-50 border border-[#E5E7EB] hover:border-rose-300 rounded text-xs font-semibold text-[#555555] hover:text-rose-700"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Lock &amp; Exit</span>
@@ -629,7 +629,7 @@ export const AdminPanel: React.FC = () => {
           </div>
           <button
             type="submit"
-            className="px-4 py-2 bg-[#0D1F3C] hover:bg-[#193561] text-white text-xs font-bold rounded"
+            className="px-4 py-2 bg-[#D1871B] hover:bg-[#B87312] text-white text-xs font-bold rounded"
           >
             Save New Passcode
           </button>
@@ -659,19 +659,19 @@ export const AdminPanel: React.FC = () => {
         <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#B38818]" />
-              <h2 className="text-base font-bold text-[#0D1F3C]">
+              <Users className="w-4 h-4 text-[#D1871B]" />
+              <h2 className="text-base font-bold text-[#1F2937]">
                 Registered Clients ({adminClients.length})
               </h2>
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-600">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FAF7EC] border border-[#C59B27]/40 text-[#0D1F3C] font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FDF6EC] border border-[#E5A93B]/60 text-[#1F2937] font-semibold">
                 Live Gold Spot: ${spotPriceMap.Gold.kg.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/kg
                 <span className="text-slate-500 font-normal">
                   (${spotPriceMap.Gold.oz.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/oz)
                 </span>
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[#0D1F3C] font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[#1F2937] font-semibold">
                 Live Silver Spot: ${spotPriceMap.Silver.kg.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/kg
                 <span className="text-slate-500 font-normal">
                   (${spotPriceMap.Silver.oz.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/oz)
@@ -690,7 +690,7 @@ export const AdminPanel: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search name, email, or vault ID..."
-              className="pl-8 pr-3 py-2 sm:py-1.5 text-base sm:text-xs border border-slate-300 rounded w-full focus:outline-none focus:border-[#0D1F3C]"
+              className="pl-8 pr-3 py-2 sm:py-1.5 text-base sm:text-xs border border-slate-300 rounded w-full focus:outline-none focus:border-[#D1871B]"
             />
           </div>
         </div>
@@ -736,11 +736,11 @@ export const AdminPanel: React.FC = () => {
                   <tr
                     key={c.id}
                     className={`align-top transition-colors ${
-                      isMediaSelected ? 'bg-[#FFFDF5]' : 'hover:bg-[#FAFBFD]'
+                      isMediaSelected ? 'bg-[#FDF6EC]' : 'hover:bg-[#F7F7F7]'
                     }`}
                   >
                     <td className="py-3.5 px-4 min-w-[240px]">
-                      <div className="font-bold text-sm text-[#0D1F3C]">{c.full_name}</div>
+                      <div className="font-bold text-sm text-[#1F2937]">{c.full_name}</div>
                       <div className="text-slate-600 font-medium">{c.email}</div>
                       <div className="text-[11px] font-mono text-slate-400 mt-0.5">
                         {c.vault_id} · {c.country}
@@ -748,7 +748,7 @@ export const AdminPanel: React.FC = () => {
 
                       {/* Live Spot Price Breakdown */}
                       <div className="mt-2 bg-[#F8FAFC] border border-slate-200 rounded p-2 space-y-0.5 text-[11px]">
-                        <div className="font-semibold text-[#0D1F3C]">
+                        <div className="font-semibold text-[#1F2937]">
                           Live Spot Breakdown:
                         </div>
                         {draft.gold_kg > 0 && (
@@ -759,7 +759,7 @@ export const AdminPanel: React.FC = () => {
                               maximumFractionDigits: 2,
                             })}
                             /kg ={' '}
-                            <span className="font-bold text-[#0D1F3C]">
+                            <span className="font-bold text-[#1F2937]">
                               $
                               {valuation.goldVal.toLocaleString('en-US', {
                                 minimumFractionDigits: 2,
@@ -776,7 +776,7 @@ export const AdminPanel: React.FC = () => {
                               maximumFractionDigits: 2,
                             })}
                             /kg ={' '}
-                            <span className="font-bold text-[#0D1F3C]">
+                            <span className="font-bold text-[#1F2937]">
                               $
                               {valuation.silverVal.toLocaleString('en-US', {
                                 minimumFractionDigits: 2,
@@ -788,7 +788,7 @@ export const AdminPanel: React.FC = () => {
                         {valuation.diamondVal > 0 && (
                           <div className="font-mono text-slate-700">
                             {draft.diamond_carats.toFixed(2)} ct Diamonds ={' '}
-                            <span className="font-bold text-[#0D1F3C]">
+                            <span className="font-bold text-[#1F2937]">
                               $
                               {valuation.diamondVal.toLocaleString('en-US', {
                                 minimumFractionDigits: 2,
@@ -801,7 +801,7 @@ export const AdminPanel: React.FC = () => {
                           <div className="text-slate-400 italic">No precious metals held</div>
                         )}
                         {Math.abs(cashOffset) >= 0.01 && (
-                          <div className="font-mono text-[10px] text-[#9A720F] pt-0.5 border-t border-slate-200">
+                          <div className="font-mono text-[10px] text-[#B87312] pt-0.5 border-t border-slate-200">
                             {cashOffset > 0 ? '+' : ''}
                             ${cashOffset.toLocaleString('en-US', {
                               minimumFractionDigits: 2,
@@ -834,7 +834,7 @@ export const AdminPanel: React.FC = () => {
                         onChange={(e) =>
                           updateDraftField(c.id, 'account_opened_date', e.target.value)
                         }
-                        className="w-36 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C] focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-36 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
                       />
                       <span className="mt-1 block text-[10px] font-mono text-slate-400">
                         YYYY-MM-DD (1990–2030)
@@ -849,13 +849,13 @@ export const AdminPanel: React.FC = () => {
                         aria-label={`Cash USD for ${c.full_name}`}
                         value={draft.cash_usd}
                         onChange={(e) => updateDraftField(c.id, 'cash_usd', e.target.value)}
-                        className="w-32 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-32 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#D1871B]"
                       />
                       {showSyncBtn && (
                         <button
                           type="button"
                           onClick={() => syncRowCashToSpot(c.id)}
-                          className="mt-1 block text-[10px] font-bold text-[#B38818] hover:underline"
+                          className="mt-1 block text-[10px] font-bold text-[#D1871B] hover:underline"
                         >
                           Sync to Spot ($
                           {valuation.totalVal.toLocaleString('en-US', {
@@ -875,7 +875,7 @@ export const AdminPanel: React.FC = () => {
                         aria-label={`Gold kg for ${c.full_name}`}
                         value={draft.gold_kg}
                         onChange={(e) => updateDraftField(c.id, 'gold_kg', e.target.value)}
-                        className="w-24 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-24 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#D1871B]"
                       />
                     </td>
 
@@ -887,7 +887,7 @@ export const AdminPanel: React.FC = () => {
                         aria-label={`Silver kg for ${c.full_name}`}
                         value={draft.silver_kg}
                         onChange={(e) => updateDraftField(c.id, 'silver_kg', e.target.value)}
-                        className="w-24 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-24 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#D1871B]"
                       />
                     </td>
 
@@ -899,7 +899,7 @@ export const AdminPanel: React.FC = () => {
                         aria-label={`Diamond Carats for ${c.full_name}`}
                         value={draft.diamond_carats}
                         onChange={(e) => updateDraftField(c.id, 'diamond_carats', e.target.value)}
-                        className="w-24 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-24 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#D1871B]"
                       />
                     </td>
 
@@ -911,7 +911,7 @@ export const AdminPanel: React.FC = () => {
                         aria-label={`Diamond Value USD for ${c.full_name}`}
                         value={draft.diamond_value_usd}
                         onChange={(e) => updateDraftField(c.id, 'diamond_value_usd', e.target.value)}
-                        className="w-28 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#0D1F3C]"
+                        className="w-28 px-2.5 py-2 text-xs font-mono font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#D1871B]"
                       />
                     </td>
 
@@ -926,13 +926,13 @@ export const AdminPanel: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleOpenMediaManagerForClient(c.id)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-2 border rounded text-xs font-semibold transition-colors ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-2 border rounded text-xs font-bold transition-colors ${
                             isMediaSelected
-                              ? 'bg-[#0D1F3C] text-white border-[#0D1F3C]'
-                              : 'bg-white text-[#0D1F3C] border-slate-300 hover:bg-slate-50'
+                              ? 'bg-[#D1871B] text-white border-[#D1871B]'
+                              : 'bg-white text-[#1F2937] border-[#D1D5DB] hover:bg-[#FDF6EC] hover:border-[#D1871B]'
                           }`}
                         >
-                          <FolderOpen className="w-3.5 h-3.5 text-[#D4AF37]" />
+                          <FolderOpen className={`w-3.5 h-3.5 ${isMediaSelected ? 'text-white' : 'text-[#D1871B]'}`} />
                           <span>Photos &amp; Docs ({mediaCount})</span>
                         </button>
                         <button
@@ -966,13 +966,13 @@ export const AdminPanel: React.FC = () => {
 
       {/* Part 6: Client Transactions & Orders Regulation */}
       <div className="bg-white border border-slate-200 rounded overflow-hidden">
-        <div className="bg-[#0A162B] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-6 py-4 text-[#1F2937] flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#F2D06B]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#D1871B]">
               <ArrowDownUp className="w-4 h-4" />
               <span>Supabase `vault_transactions` · OTP-Verified Settlement Queue</span>
             </div>
-            <h2 className="font-serif text-xl font-bold mt-0.5">
+            <h2 className="font-serif text-xl font-bold mt-0.5 text-[#1F2937]">
               Client Transactions &amp; Orders Regulation
             </h2>
           </div>
@@ -982,7 +982,7 @@ export const AdminPanel: React.FC = () => {
               type="button"
               onClick={() => void fetchAdminTransactions()}
               disabled={adminTxLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#13294B] hover:bg-[#1E3D6E] border border-white/20 rounded text-xs font-semibold text-white disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FDF6EC] border border-[#D1871B] rounded text-xs font-bold text-[#D1871B] disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${adminTxLoading ? 'animate-spin' : ''}`} />
               <span>{adminTxLoading ? 'Syncing...' : 'Refresh Queue'}</span>
@@ -991,7 +991,7 @@ export const AdminPanel: React.FC = () => {
         </div>
 
         {/* Filter Bar */}
-        <div className="px-5 py-3.5 border-b border-slate-200 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[#E5E7EB] bg-white flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {(['All', 'Pending', 'Completed', 'Declined', 'Cancelled'] as const).map((tab) => {
               const active = txStatusFilter === tab;
@@ -1003,14 +1003,14 @@ export const AdminPanel: React.FC = () => {
                   onClick={() => setTxStatusFilter(tab)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold transition-colors border ${
                     active
-                      ? 'bg-[#0D1F3C] text-white border-[#0D1F3C]'
-                      : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                      ? 'bg-[#D1871B] text-white border-[#D1871B]'
+                      : 'bg-[#F7F7F7] text-[#555555] border-[#E5E7EB] hover:bg-[#FDF6EC] hover:text-[#1F2937]'
                   }`}
                 >
                   <span>{tab}</span>
                   <span
                     className={`px-1.5 py-0.5 rounded text-[10px] font-mono tabular-nums ${
-                      active ? 'bg-white/15 text-[#F2D06B]' : 'bg-slate-100 text-slate-700'
+                      active ? 'bg-white/20 text-white' : 'bg-white text-[#1F2937]'
                     }`}
                   >
                     {count}
@@ -1025,7 +1025,7 @@ export const AdminPanel: React.FC = () => {
               value={txTypeFilter}
               onChange={(e) => setTxTypeFilter(e.target.value)}
               aria-label="Filter by transaction type"
-              className="px-2.5 py-1.5 text-xs font-semibold border border-slate-300 rounded bg-white text-[#0D1F3C] focus:outline-none focus:border-[#0D1F3C]"
+              className="px-2.5 py-1.5 text-xs font-semibold border border-slate-300 rounded bg-white text-[#1F2937] focus:outline-none focus:border-[#D1871B]"
             >
               <option value="All">All Operation Types</option>
               <option value="Physical Metal Release">Physical Metal Release</option>
@@ -1043,7 +1043,7 @@ export const AdminPanel: React.FC = () => {
                 value={txSearchTerm}
                 onChange={(e) => setTxSearchTerm(e.target.value)}
                 placeholder="Search client, address, rail, IBAN..."
-                className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded w-64 sm:w-72 bg-white focus:outline-none focus:border-[#0D1F3C]"
+                className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded w-64 sm:w-72 bg-white focus:outline-none focus:border-[#D1871B]"
               />
             </div>
           </div>
@@ -1064,7 +1064,7 @@ export const AdminPanel: React.FC = () => {
               adminTxError.toLowerCase().includes('schema cache')) && (
               <div className="bg-white border border-rose-200 rounded p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#0D1F3C]">
+                  <span className="font-semibold text-[#1F2937]">
                     Run this SQL in Supabase SQL Editor to create `vault_transactions`:
                   </span>
                   <button
@@ -1074,7 +1074,7 @@ export const AdminPanel: React.FC = () => {
                       setCopiedSql(true);
                       setTimeout(() => setCopiedSql(false), 2500);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D1F3C] text-white rounded text-[11px] font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#D1871B] hover:bg-[#B87312] text-white rounded text-[11px] font-bold"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{copiedSql ? 'Copied SQL!' : 'Copy SQL'}</span>
@@ -1117,12 +1117,12 @@ export const AdminPanel: React.FC = () => {
                 const ledgerRefunded = tx.account_details?._ledger_refunded === 'true';
 
                 return (
-                  <tr key={tx.id} className="align-top hover:bg-[#FAFBFD] transition-colors">
+                  <tr key={tx.id} className="align-top hover:bg-[#F7F7F7] transition-colors">
                     <td className="py-3.5 px-4 min-w-[205px]">
                       <div className="font-mono text-[11px] text-slate-500">
                         {new Date(tx.created_at).toLocaleString()}
                       </div>
-                      <div className="font-bold text-sm text-[#0D1F3C] mt-0.5">
+                      <div className="font-bold text-sm text-[#1F2937] mt-0.5">
                         {tx.client_name || 'Registered Client'}
                       </div>
                       <div className="text-slate-600">{tx.client_email || '—'}</div>
@@ -1138,19 +1138,19 @@ export const AdminPanel: React.FC = () => {
 
                     <td className="py-3.5 px-3 min-w-[210px]">
                       {tx.tx_type === 'Physical Metal Release' ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold bg-[#0D1F3C] text-[#F2D06B] border border-[#C59B27]/50 rounded">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold bg-[#FDF6EC] text-[#B87312] border border-[#E5A93B]/70 rounded">
                           <Truck className="w-3 h-3" />
                           <span>{tx.tx_type}</span>
                         </span>
                       ) : (
-                        <span className="inline-block px-2 py-0.5 text-[11px] font-bold bg-[#0D1F3C]/5 text-[#0D1F3C] border border-[#0D1F3C]/15 rounded">
+                        <span className="inline-block px-2 py-0.5 text-[11px] font-bold bg-[#F7F7F7] text-[#1F2937] border border-[#E5E7EB] rounded">
                           {tx.tx_type}
                         </span>
                       )}
-                      <div className="font-semibold text-[#0D1F3C] mt-1.5 leading-snug">
+                      <div className="font-semibold text-[#1F2937] mt-1.5 leading-snug">
                         {tx.asset_summary || '—'}
                       </div>
-                      <div className="font-mono font-bold text-sm text-[#0D1F3C] tabular-nums mt-1">
+                      <div className="font-mono font-bold text-sm text-[#1F2937] tabular-nums mt-1">
                         {tx.amount_usd > 0
                           ? `US$${tx.amount_usd.toLocaleString(undefined, {
                               minimumFractionDigits: 2,
@@ -1177,22 +1177,22 @@ export const AdminPanel: React.FC = () => {
                     </td>
 
                     <td className="py-3.5 px-3 min-w-[290px] max-w-[400px]">
-                      <div className="font-bold text-[#0D1F3C] mb-1.5 flex items-center gap-1.5">
+                      <div className="font-bold text-[#1F2937] mb-1.5 flex items-center gap-1.5">
                         {tx.tx_type === 'Physical Metal Release' && (
-                          <MapPin className="w-3.5 h-3.5 text-[#B38818] shrink-0" />
+                          <MapPin className="w-3.5 h-3.5 text-[#D1871B] shrink-0" />
                         )}
                         <span>{tx.settlement_rail || 'Treasury Settlement'}</span>
                       </div>
                       {tx.tx_type === 'Physical Metal Release' && tx.account_details ? (
-                        <div className="bg-[#FAF7EC] border border-[#C59B27]/40 rounded p-2.5 space-y-1.5 text-[11px]">
-                          <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#C59B27]/25">
-                            <span className="font-semibold text-[#9A720F]">Release Allocation:</span>
-                            <span className="font-mono font-bold text-[#0D1F3C]">
+                        <div className="bg-[#FDF6EC] border border-[#E5A93B]/60 rounded p-2.5 space-y-1.5 text-[11px]">
+                          <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E5A93B]/40">
+                            <span className="font-semibold text-[#B87312]">Release Allocation:</span>
+                            <span className="font-mono font-bold text-[#1F2937]">
                               {tx.account_details.release_quantity || '—'} ·{' '}
                               {tx.account_details.metal_type || 'Precious Metal'}
                             </span>
                           </div>
-                          <div className="text-[#0D1F3C] space-y-0.5 leading-relaxed">
+                          <div className="text-[#1F2937] space-y-0.5 leading-relaxed">
                             <div>
                               <span className="text-slate-500">Recipient:</span>{' '}
                               <span className="font-bold">
@@ -1244,7 +1244,7 @@ export const AdminPanel: React.FC = () => {
                               <span className="text-slate-500 shrink-0">
                                 {formatFieldLabel(key)}:
                               </span>
-                              <span className="font-mono text-[#0D1F3C] font-medium text-right break-all">
+                              <span className="font-mono text-[#1F2937] font-medium text-right break-all">
                                 {String(val)}
                               </span>
                             </div>
@@ -1356,19 +1356,19 @@ export const AdminPanel: React.FC = () => {
         id="admin-media-manager"
         className="bg-white border border-slate-200 rounded overflow-hidden"
       >
-        <div className="bg-[#0A162B] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#F7F7F7] border-b border-[#E5E7EB] px-6 py-4 text-[#1F2937] flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#F2D06B]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#D1871B]">
               <Upload className="w-4 h-4" />
               <span>Supabase Storage (`vault-files`) · Per-Client Media Manager</span>
             </div>
-            <h2 className="font-serif text-xl font-bold mt-0.5">
+            <h2 className="font-serif text-xl font-bold mt-0.5 text-[#1F2937]">
               Client Photos &amp; Documents Uploader
             </h2>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <label htmlFor="admin-media-client-select" className="text-xs text-slate-300 font-medium">
+            <label htmlFor="admin-media-client-select" className="text-xs text-[#555555] font-semibold">
               Selected Client:
             </label>
             <select
@@ -1380,7 +1380,7 @@ export const AdminPanel: React.FC = () => {
                 setMediaNotice('');
               }}
               disabled={adminClients.length === 0}
-              className="px-3 py-1.5 text-xs font-semibold bg-[#13294B] text-white border border-white/20 rounded focus:outline-none focus:border-[#D4AF37]"
+              className="px-3 py-1.5 text-xs font-semibold bg-white text-[#1F2937] border border-[#D1D5DB] rounded focus:outline-none focus:border-[#D1871B]"
             >
               {adminClients.length === 0 && <option value="">No clients available</option>}
               {adminClients.map((c) => (
@@ -1398,9 +1398,9 @@ export const AdminPanel: React.FC = () => {
               <div className="bg-[#F8FAFC] border border-slate-200 rounded px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div>
                   <span className="text-slate-500">Managing vault files for: </span>
-                  <span className="font-bold text-[#0D1F3C]">{selectedMediaClient.full_name}</span>
+                  <span className="font-bold text-[#1F2937]">{selectedMediaClient.full_name}</span>
                   <span className="text-slate-400 mx-2">·</span>
-                  <span className="font-mono text-[#B38818] font-semibold">
+                  <span className="font-mono text-[#D1871B] font-semibold">
                     {selectedMediaClient.vault_id}
                   </span>
                   <span className="text-slate-400 mx-2">·</span>
@@ -1414,7 +1414,7 @@ export const AdminPanel: React.FC = () => {
               {/* Upload Form */}
               <form
                 onSubmit={handleUploadMedia}
-                className="grid md:grid-cols-12 gap-4 items-end border border-slate-200 rounded p-4 bg-[#FAFBFD]"
+                className="grid md:grid-cols-12 gap-4 items-end border border-slate-200 rounded p-4 bg-[#F7F7F7]"
               >
                 <div className="md:col-span-3">
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -1423,7 +1423,7 @@ export const AdminPanel: React.FC = () => {
                   <select
                     value={mediaCategory}
                     onChange={(e) => setMediaCategory(e.target.value as UploadedMediaCategory)}
-                    className="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded bg-white focus:outline-none focus:border-[#D1871B]"
                   >
                     {MEDIA_CATEGORY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -1443,7 +1443,7 @@ export const AdminPanel: React.FC = () => {
                     value={mediaTitle}
                     onChange={(e) => setMediaTitle(e.target.value)}
                     placeholder="e.g. 10kg Gold Bars Intake or GIA Dossier #21948572"
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded bg-white focus:outline-none focus:border-[#0D1F3C]"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded bg-white focus:outline-none focus:border-[#D1871B]"
                   />
                 </div>
 
@@ -1457,7 +1457,7 @@ export const AdminPanel: React.FC = () => {
                     accept="image/*,.pdf,.doc,.docx"
                     required
                     onChange={(e) => setMediaFile(e.target.files?.[0] || null)}
-                    className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#0D1F3C] file:text-white hover:file:bg-[#193561]"
+                    className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#D1871B] file:text-white hover:file:bg-[#B87312]"
                   />
                 </div>
 
@@ -1465,7 +1465,7 @@ export const AdminPanel: React.FC = () => {
                   <button
                     type="submit"
                     disabled={mediaUploading}
-                    className="w-full py-2.5 px-4 bg-[#D4AF37] hover:bg-[#B89225] disabled:opacity-60 text-[#0A162B] font-bold text-xs rounded transition-colors flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 px-4 bg-[#D1871B] hover:bg-[#B87312] disabled:opacity-60 text-white font-bold text-xs rounded transition-colors flex items-center justify-center gap-1.5"
                   >
                     {mediaUploading ? (
                       <>
@@ -1498,7 +1498,7 @@ export const AdminPanel: React.FC = () => {
 
               {/* Existing Uploaded Media List */}
               <div>
-                <h3 className="text-sm font-bold text-[#0D1F3C] mb-3">
+                <h3 className="text-sm font-bold text-[#1F2937] mb-3">
                   Uploaded Photos &amp; Documents for {selectedMediaClient.full_name}
                 </h3>
 
@@ -1527,7 +1527,7 @@ export const AdminPanel: React.FC = () => {
                             </div>
                           ) : (
                             <div className="aspect-[16/10] bg-[#F8FAFC] border-b border-slate-200 flex flex-col items-center justify-center p-4 text-center">
-                              <FileText className="w-10 h-10 text-[#0D1F3C] mb-2" />
+                              <FileText className="w-10 h-10 text-[#1F2937] mb-2" />
                               <span className="text-[11px] font-mono text-slate-500 break-all line-clamp-2">
                                 {item.file_name || item.title}
                               </span>
@@ -1536,15 +1536,15 @@ export const AdminPanel: React.FC = () => {
 
                           <div className="p-3.5 flex-1 flex flex-col justify-between gap-3 text-xs">
                             <div>
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide bg-[#0D1F3C]/5 text-[#0D1F3C] border border-[#0D1F3C]/15 rounded mb-1.5">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide bg-[#FDF6EC] text-[#B87312] border border-[#E5A93B]/60 rounded mb-1.5">
                                 {img ? (
-                                  <ImageIcon className="w-3 h-3 text-[#B38818]" />
+                                  <ImageIcon className="w-3 h-3 text-[#D1871B]" />
                                 ) : (
-                                  <FileText className="w-3 h-3 text-[#B38818]" />
+                                  <FileText className="w-3 h-3 text-[#D1871B]" />
                                 )}
                                 {item.category}
                               </span>
-                              <div className="font-bold text-[#0D1F3C] line-clamp-2">{item.title}</div>
+                              <div className="font-bold text-[#1F2937] line-clamp-2">{item.title}</div>
                               <div className="text-[11px] text-slate-400 mt-1">
                                 Uploaded {new Date(item.uploaded_at).toLocaleString()}
                               </div>
@@ -1555,7 +1555,7 @@ export const AdminPanel: React.FC = () => {
                                 href={item.file_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D1F3C] hover:text-[#B38818]"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-[#1F2937] hover:text-[#D1871B]"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
                                 <span>Open File</span>

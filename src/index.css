@@ -4,12 +4,26 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bullion-amber: #D1871B;
+  --color-bullion-amber-dark: #C67D15;
+  --color-bullion-amber-hover: #B87312;
+  --color-bullion-gold-bright: #E5A93B;
+  --color-bullion-tint: #FDF6EC;
+  --color-bullion-charcoal: #222222;
+  --color-bullion-ink: #1F2937;
+  --color-bullion-muted: #6B7280;
+  --color-bullion-surface: #F7F7F7;
+  --color-bullion-surface-alt: #F2F2F2;
+  --color-bullion-border: #E5E7EB;
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #222222;
     scroll-behavior: smooth;
     overflow-x: hidden;
     overflow-x: clip;
@@ -19,10 +33,20 @@
   #root {
     max-width: 100%;
     overflow-x: clip;
+    background-color: #FFFFFF;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #D1871B;
+    outline-offset: 2px;
   }
 }
 
